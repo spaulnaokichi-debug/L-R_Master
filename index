@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadFlow 200 | 英語長文読解リーダー＆AIトレーナー</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    .font-serif-reading {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    .word-token {
+      display: inline-block;
+      padding: 1px 2px;
+      margin: 0 1px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .word-token:hover {
+      background-color: #e0e7ff;
+      color: #3730a3;
+    }
+    .word-token.selected-word {
+      background-color: #c7d2fe;
+      color: #312e81;
+      font-weight: 600;
+    }
+    .word-token.speaking-word {
+      background-color: #fef08a;
+      color: #854d0e;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px #fde047;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- トースト通知 -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 確認モーダル -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">確認</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">キャンセル</button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ヘッダーナビゲーション -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <button type="button" onclick="switchTab('library')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-xs group-hover:bg-indigo-700 transition">R</div>
+        <div>
+          <span class="font-bold text-slate-900 text-base tracking-tight block leading-none">ReadFlow 200</span>
+          <span class="text-[11px] text-slate-400 font-medium">200語英語長文＆発音トレーナー</span>
+        </div>
+      </button>
+
+      <!-- PCナビゲーション -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <button type="button" data-nav="library" onclick="switchTab('library')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          📚 長文リスト
+        </button>
+        <button type="button" data-nav="vocab" onclick="switchTab('vocab')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          🔖 マイ単語帳
+          <span id="nav-vocab-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">0</span>
+        </button>
+        <button type="button" data-nav="trash" onclick="switchTab('trash')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          🗑️ ゴミ箱
+          <span id="nav-trash-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold hidden">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 pb-24 md:pb-10">
+
+    <!-- ==================== 1. 長文リスト＆AI作成ビュー ==================== -->
+    <section id="view-library" class="space-y-8">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h1 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>長文リスト</span>
+            <span id="passage-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">9件</span>
+          </h1>
+          <!-- モードクイックタブ -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setListFilter('all')" data-filter="all" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">すべて</button>
+            <button type="button" onclick="setListFilter('slang')" data-filter="slang" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">🔥 スラング</button>
+            <button type="button" onclick="setListFilter('toeic')" data-filter="toeic" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">💼 TOEIC 900</button>
+            <button type="button" onclick="setListFilter('eiken1')" data-filter="eiken1" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">🎓 英検1級</button>
+          </div>
+        </div>
+
+        <!-- 3列グリッドの長文カード一覧（生成日時順・1行タイトル） -->
+        <div id="passage-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3.5"></div>
+      </div>
+
+      <!-- 下部：キーワードから約200語の英語長文をAI作成 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-base">✨</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">キーワードから約200語の英語長文をAI作成</h2>
+        </div>
+
+        <form id="ai-generate-form" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-6">
+              <label for="topic-input" class="block text-xs font-bold text-slate-500 mb-1.5">キーワード / テーマ</label>
+              <input
+                id="topic-input"
+                type="text"
+                required
+                placeholder="例：リモートワーク、推し活、AI倫理、カフェ巡り..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+              />
+            </div>
+
+            <div class="md:col-span-6">
+              <label class="block text-xs font-bold text-slate-500 mb-1.5">ジャンル選択</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-mode="slang" onclick="selectGenMode('slang')" class="gen-mode-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700 transition">
+                  🔥 スラング
+                </button>
+                <button type="button" data-mode="toeic" onclick="selectGenMode('toeic')" class="gen-mode-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+                  💼 TOEIC 900
+                </button>
+                <button type="button" data-mode="eiken1" onclick="selectGenMode('eiken1')" class="gen-mode-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+                  🎓 英検1級
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" id="generate-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+              <span>⚡ 約200語の長文を作成する</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. リーダー（長文読解・音声）ビュー ==================== -->
+    <section id="view-reader" class="hidden space-y-4">
+      <!-- トップバー -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="backToLibrary()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-bold transition flex items-center gap-1.5">
+          ← リストに戻る
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 和訳 ON/OFF トグル -->
+          <button type="button" id="toggle-ja-btn" onclick="toggleJapanese()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-indigo-600 text-white border-indigo-600">
+            和訳: ON
+          </button>
+
+          <!-- 文字サイズ -->
+          <div class="flex items-center bg-white border border-slate-200 rounded-xl p-0.5">
+            <button type="button" onclick="setFontSize('sm')" data-size="sm" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">小</button>
+            <button type="button" onclick="setFontSize('md')" data-size="md" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-900">中</button>
+            <button type="button" onclick="setFontSize('lg')" data-size="lg" class="font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600">大</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音声コントロールバー -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- 再生・停止ボタン -->
+          <div class="flex items-center gap-2">
+            <button type="button" id="tts-play-btn" onclick="togglePlayFromStart()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition flex items-center gap-1.5 shadow-xs">
+              <span id="tts-play-icon">▶</span>
+              <span id="tts-play-label">最初から再生</span>
+            </button>
+            <button type="button" id="tts-stop-btn" onclick="stopSpeech()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+              ■ 停止
+            </button>
+          </div>
+
+          <!-- 発音モード（アメリカ・イギリス・インド） -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-400 mr-1">発音:</span>
+            <button type="button" onclick="setAccentMode('us')" data-accent="us" class="accent-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition">🇺🇸 アメリカ</button>
+            <button type="button" onclick="setAccentMode('uk')" data-accent="uk" class="accent-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">🇬🇧 イギリス</button>
+            <button type="button" onclick="setAccentMode('in')" data-accent="in" class="accent-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">🇮🇳 インド</button>
+          </div>
+
+          <!-- 再生速度（0.75x 〜 1.5x） -->
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+            <span class="text-[11px] font-bold text-slate-500 px-1.5">速度</span>
+            <button type="button" onclick="setSpeechRate(0.75)" data-rate="0.75" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">0.75x</button>
+            <button type="button" onclick="setSpeechRate(1.0)" data-rate="1.0" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs">1.0x</button>
+            <button type="button" onclick="setSpeechRate(1.25)" data-rate="1.25" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">1.25x</button>
+            <button type="button" onclick="setSpeechRate(1.5)" data-rate="1.5" class="rate-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600">1.5x</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none font-medium text-slate-700">
+            <input type="checkbox" id="tap-to-play-toggle" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>単語をタップした位置から即座に音声再生する</span>
+          </label>
+          <span id="active-voice-label" class="text-[11px] text-slate-400">音声エンジン準備完了</span>
+        </div>
+      </div>
+
+      <!-- 上部に配置：クイック辞書パネル -->
+      <div id="quick-dict-panel" class="bg-white rounded-2xl border-2 border-indigo-100 p-4 shadow-xs">
+        <div id="dict-empty-state" class="flex items-center justify-between gap-3 text-sm text-slate-500 py-1">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">👆</span>
+            <span>下の英文中の気になる単語をタップすると、ここに意味が表示され、その位置から音声再生できます。</span>
+          </div>
+        </div>
+
+        <div id="dict-active-state" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dict-word" class="text-xl font-bold text-indigo-700">word</span>
+              <span id="dict-pos" class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">表現</span>
+              <span id="dict-meaning" class="text-sm sm:text-base font-bold text-slate-900">意味</span>
+            </div>
+            <p id="dict-note" class="text-xs text-slate-500 leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="dict-play-from-here-btn" onclick="playFromSelectedWord()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition flex items-center gap-1">
+              <span>▶ この位置から再生</span>
+            </button>
+            <button type="button" id="dict-save-vocab-btn" onclick="saveCurrentWordToVocab()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1">
+              <span>＋ 単語帳に保存</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 本文エリア -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="reader-mode-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">🔥 スラング</span>
+          </div>
+          <h1 id="reader-title-en" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h1>
+        </div>
+
+        <!-- 段落コンテナ -->
+        <div id="reader-paragraphs" class="space-y-6"></div>
+
+        <!-- 重要表現・ボキャブラリー解説 -->
+        <div class="pt-6 border-t border-slate-200">
+          <h2 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
+            <span>💡 この長文の重要表現・ボキャブラリー</span>
+          </h2>
+          <div id="reader-vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 3. マイ単語帳ビュー ==================== -->
+    <section id="view-vocab" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">マイ単語帳</h1>
+          <p class="text-xs text-slate-500 mt-0.5">長文から保存した単語をリストとフラッシュカードで復習できます</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-white border border-slate-200 p-1 rounded-xl">
+          <button type="button" onclick="setVocabSubMode('list')" id="vocab-mode-list-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">📋 一覧リスト</button>
+          <button type="button" onclick="setVocabSubMode('flashcard')" id="vocab-mode-card-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 transition">🃏 フラッシュカード</button>
+        </div>
+      </div>
+
+      <!-- 一覧リスト -->
+      <div id="vocab-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <!-- フラッシュカード -->
+      <div id="vocab-flashcard-container" class="hidden max-w-md mx-auto py-4 space-y-4">
+        <div class="text-center text-xs font-bold text-slate-500" id="flashcard-counter">1 / 1</div>
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+            <div class="absolute inset-0 backface-hidden bg-white rounded-2xl border-2 border-indigo-100 shadow-sm p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-xs font-bold text-indigo-500 mb-2">タップして意味を表示</span>
+              <div id="fc-front-word" class="text-3xl font-bold text-slate-900 mb-3">word</div>
+              <button type="button" onclick="event.stopPropagation(); speakSingleWord(document.getElementById('fc-front-word').textContent)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">🔊 発音を聞く</button>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-600 text-white rounded-2xl shadow-sm p-6 flex flex-col items-center justify-center text-center">
+              <span id="fc-back-pos" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20 mb-2">表現</span>
+              <div id="fc-back-meaning" class="text-xl font-bold mb-2">意味</div>
+              <p id="fc-back-note" class="text-xs text-indigo-100 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" onclick="prevFlashcard()" class="flex-1 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-bold text-slate-700">← 前へ</button>
+          <button type="button" onclick="nextFlashcard()" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-bold text-white">次へ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ゴミ箱ビュー ==================== -->
+    <section id="view-trash" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>🗑️ ゴミ箱</span>
+            <span id="trash-total-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0件</span>
+          </h1>
+          <p class="text-xs text-slate-500 mt-0.5">削除した長文や単語はここに一時保存され、いつでも元に戻せます</p>
+        </div>
+        <button type="button" id="empty-trash-btn" onclick="confirmEmptyTrash()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+          ゴミ箱を空にする
+        </button>
+      </div>
+
+      <div id="trash-container" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- モバイル下部ナビゲーション -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 grid grid-cols-3 h-16">
+    <button type="button" data-nav="library" onclick="switchTab('library')" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-indigo-600">
+      <span class="text-lg leading-none">📚</span>
+      <span>長文リスト</span>
+    </button>
+    <button type="button" data-nav="vocab" onclick="switchTab('vocab')" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-500">
+      <span class="text-lg leading-none">🔖</span>
+      <span>単語帳 (<span id="mobile-vocab-count">0</span>)</span>
+    </button>
+    <button type="button" data-nav="trash" onclick="switchTab('trash')" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-500">
+      <span class="text-lg leading-none">🗑️</span>
+      <span>ゴミ箱 (<span id="mobile-trash-count">0</span>)</span>
+    </button>
+  </nav>
+
+  <script>
+    // ==================== 定数・初期データ ====================
+    const STORAGE_KEYS = {
+      PASSAGES: 'rf200_passages_v5',
+      VOCAB: 'rf200_vocab_v5',
+      TRASH_PASSAGES: 'rf200_trash_passages_v5',
+      TRASH_VOCAB: 'rf200_trash_vocab_v5',
+      SETTINGS: 'rf200_settings_v5'
+    };
+
+    const MODE_META = {
+      slang: { label: '🔥 スラング', badgeClass: 'bg-amber-50 text-amber-700 border border-amber-200' },
+      toeic: { label: '💼 TOEIC 900', badgeClass: 'bg-sky-50 text-sky-700 border border-sky-200' },
+      eiken1: { label: '🎓 英検1級', badgeClass: 'bg-purple-50 text-purple-700 border border-purple-200' }
+    };
+
+    const ACCENT_MODES = {
+      us: { label: '🇺🇸 アメリカ', lang: 'en-US', pitch: 1.0, rateScale: 1.0, voiceHints: ['Google US English', 'Samantha', 'Alex', 'Zira', 'en-US'] },
+      uk: { label: '🇬🇧 イギリス', lang: 'en-GB', pitch: 1.0, rateScale: 0.98, voiceHints: ['Google UK English', 'Daniel', 'Kate', 'Hazel', 'en-GB'] },
+      in: { label: '🇮🇳 インド', lang: 'en-IN', pitch: 1.04, rateScale: 1.02, voiceHints: ['Google हिन्दी', 'Rishi', 'Veena', 'Ravi', 'Heera', 'en-IN'] }
+    };
+
+    const MINI_DICT = {
+      "vibe": { pos: "名詞", meaning: "雰囲気・空気感・ノリ", note: "スラングで場の空気や人のオーラを表す超定番語。" },
+      "cringe": { pos: "形容詞", meaning: "イタい・見ていて恥ずかしい", note: "共感性羞恥を感じるような寒さ・ダサさを指す。" },
+      "flex": { pos: "動詞/名詞", meaning: "見せびらかす・自慢する", note: "SNSなどで高級品や実績をアピールする意味で使われる。" },
+      "clout": { pos: "名詞", meaning: "影響力・SNSでの人気や注目", note: "chase clout（注目を浴びようと必死になる）の形で頻出。" },
+      "low-key": { pos: "副詞/形容詞", meaning: "控えめに・実はひそかに", note: "大げさではなく落ち着いた感じ、または「実は〜」のニュアンス。" },
+      "ghosted": { pos: "動詞(過去)", meaning: "急に連絡を絶った・音信不通にした", note: "メッセージなどを既読無視・未読無視して消えること。" },
+      "slaps": { pos: "動詞", meaning: "最高に良い・ヤバいくらいイケてる", note: "特に音楽や食べ物などが最高なときに使うスラング。" },
+      "cap": { pos: "名詞", meaning: "嘘・大げさな話", note: "no cap で「マジで・嘘じゃなく」という意味になる。" },
+      "shook": { pos: "形容詞", meaning: "衝撃を受けた・動揺した", note: "驚きやショックで言葉が出ない状態を表す。" },
+      "immaculate": { pos: "形容詞", meaning: "完璧な・非の打ちどころがない", note: "本来は「汚れのない」だが、若者言葉で「最高」の意味に。" },
+      "audit": { pos: "名詞", meaning: "監査・検査", note: "TOEIC頻出。会計や業務プロセスの正式な点検。" },
+      "bottlenecks": { pos: "名詞", meaning: "停滞要因・ボトルネック", note: "全体の進行を遅らせている狭い箇所や障害。" },
+      "overhead": { pos: "名詞", meaning: "間接費・管理諸経費", note: "家賃や光熱費・管理部門など事業運営にかかる固定経費。" },
+      "benchmarks": { pos: "名詞", meaning: "基準・ベンチマーク", note: "業績や品質を測るための比較基準。" },
+      "retention": { pos: "名詞", meaning: "維持・保持（顧客維持率・定着率）", note: "client retention（顧客維持）や employee retention（社員定着）で頻出。" },
+      "mandatory": { pos: "形容詞", meaning: "義務的な・必須の", note: "compulsory や obligatory の類義語。TOEIC超重要語。" },
+      "subsequent": { pos: "形容詞", meaning: "その後の・次の", note: "ある出来事の後に続くことを表すフォーマルな語。" },
+      "unprecedented": { pos: "形容詞", meaning: "前例のない・空前の", note: "英検1級・TOEIC900レベルの重要形容詞。" },
+      "apprehension": { pos: "名詞", meaning: "不安・懸念・理解", note: "未来の悪い出来事に対する漠然とした恐れや懸念。" },
+      "exacerbating": { pos: "動詞(現在分詞)", meaning: "悪化させる", note: "問題や状況をさらに深刻にすること。英検1級頻出。" },
+      "perennial": { pos: "形容詞", meaning: "絶え間ない・長年の・多年生の", note: "何度も繰り返し現れる問題やテーマに使われる。" },
+      "tenuous": { pos: "形容詞", meaning: "希薄な・根拠の薄い・脆弱な", note: "つながりや主張が弱く不安定な様子。" },
+      "scrutiny": { pos: "名詞", meaning: "綿密な調査・精査", note: "under scrutiny（厳しい監視・調査の下で）の形でよく使われる。" },
+      "deliberation": { pos: "名詞", meaning: "熟議・慎重な討議", note: "時間をかけてじっくり議論・検討すること。" }
+    };
+
+    const SAMPLE_PASSAGES = [
+      {
+        id: 'sample-slang-1',
+        mode: 'slang',
+        createdAt: Date.now() - 1000 * 60 * 60 * 1,
+        titleEn: 'Surviving Group Chat Drama Without Losing Your Mind',
+        paragraphs: [
+          {
+            en: "Honestly, mute notifications on your main group chat is the ultimate self-care move in 2026. Last Friday, my friends started blowing up my phone at midnight over some petty drama that literally had zero receipts. Everyone was typing paragraphs, throwing shade, and acting super pressed over a rumor someone saw on a burner account. At first, I felt major FOMO and kept refreshing the screen while eating cold pizza.",
+            ja: "正直なところ、メインのグループチャットの通知をミュートにするのは、現代における究極のセルフケアだわ。先週の金曜、夜中の12時に友達がまったく証拠もないくだらない揉め事でスマホに通知を連打してきたんだ。みんな長文を打ちまくって嫌味を言い合い、誰かが裏垢で見かけた噂話にマジギレしてた。最初は流行に乗り遅れる気がして、冷めたピザを食べながら画面を更新し続けてたんだけどね。"
+          },
+          {
+            en: "Then I realized the whole argument was pure cap. Nobody actually wanted to squash the beef; they just wanted clout and validation from the rest of the squad. So instead of feeding the trolls, I dropped a single thumbs-up emoji, put my phone on Do Not Disturb, and went straight to sleep. The next morning, everyone had totally moved on and was sharing memes like nothing ever happened. Protect your peace, fam—not every chaotic thread deserves your energy.",
+            ja: "でも途中で、その口論全体が完全なデマだって気づいたんだ。誰も本気で仲直りしたいわけじゃなくて、ただ仲間内から注目と承認が欲しかっただけなんだよね。だから荒らしに燃料を投下する代わりに、親指を立てた絵文字を1個だけ送ってスマホをおやすみモードにし、そのまま寝ることにした。翌朝にはみんな完全に切り替えていて、何事もなかったかのようにミームを送り合ってたよ。自分の心の平穏を守ろうぜ、カオスなスレッド全部にエネルギーを注ぐ必要なんてないんだから。"
+          }
+        ],
+        vocab: [
+          { word: "receipts", pos: "名詞(複数)", meaning: "証拠・スクリーンショットなどの裏付け", note: "show receipts で「証拠を見せる」という定番スラング。" },
+          { word: "throw shade", pos: "イディオム", meaning: "さりげなく悪口・嫌味を言う", note: "遠回しに相手をバカにしたり批判したりする表現。" },
+          { word: "pressed", pos: "形容詞", meaning: "イライラしている・ムキになっている", note: "些細なことで怒ったり焦ったりしている様子。" },
+          { word: "squash the beef", pos: "イディオム", meaning: "揉め事を終わらせる・仲直りする", note: "beef は「対立・不満」を意味するスラング。" }
+        ]
+      },
+      {
+        id: 'sample-toeic-1',
+        mode: 'toeic',
+        createdAt: Date.now() - 1000 * 60 * 60 * 2,
+        titleEn: 'Streamlining Procurement Workflows Across Regional Offices',
+        paragraphs: [
+          {
+            en: "Following a comprehensive internal audit conducted during the third quarter, senior management has identified significant redundancies in how regional branches procure office equipment and software licenses. Currently, individual department supervisors submit separate purchase requests, resulting in fragmented vendor contracts and missed opportunities for volume discounts. To eliminate these administrative bottlenecks, the company will transition to a centralized procurement portal effective November 1.",
+            ja: "第3四半期に実施された包括的な内部監査を受け、上級管理職は地域支社がオフィス機器やソフトウェアライセンスを調達する方法に重大な重複があることを特定した。現在、各部門の監督者が個別に購入申請を提出しているため、ベンダー契約が細分化され、大量購入割引の機会が失われている。こうした管理上の停滞要因を解消するため、当社は11月1日付で一元化された調達ポータルへ移行する。"
+          },
+          {
+            en: "Under the revised protocol, all requisitions exceeding five hundred dollars must be routed through the digital platform for automated budget verification prior to executive approval. Furthermore, the purchasing division has negotiated preferred supplier agreements with three vetted vendors, which is projected to reduce annual overhead by nearly eighteen percent. Mandatory training webinars will be held next week to familiarize staff with the updated interface and ensure seamless compliance.",
+            ja: "改訂された手順の下では、500ドルを超えるすべての購入申請は、役員承認の前に自動予算確認を行うためデジタルプラットフォームを経由しなければならない。さらに、購買部門は審査済みのベンダー3社と優先供給契約を締結しており、これにより年間の管理諸経費が約18パーセント削減される見込みだ。更新された画面操作に社員が慣れ、円滑な法令・規定遵守を確実にするため、来週必須の研修ウェビナーが開催される。"
+          }
+        ],
+        vocab: [
+          { word: "procure", pos: "動詞", meaning: "調達する・手に入れる", note: "企業や官公庁が資材・サービスを購入する際に使われるフォーマル語。" },
+          { word: "redundancies", pos: "名詞", meaning: "重複・余剰（人員削減の意味もあり）", note: "ここでは業務や契約の無駄な重複を指す。" },
+          { word: "requisitions", pos: "名詞", meaning: "正式な購入申請書・請求", note: "TOEIC上級レベルで頻出のビジネス名詞。" },
+          { word: "vetted", pos: "形容詞", meaning: "入念に審査・調査された", note: "信頼性や資格を事前にチェック済みのベンダーなどに使う。" }
+        ]
+      },
+      {
+        id: 'sample-eiken1-1',
+        mode: 'eiken1',
+        createdAt: Date.now() - 1000 * 60 * 60 * 3,
+        titleEn: 'The Epistemic Perils of Algorithmic Echo Chambers',
+        paragraphs: [
+          {
+            en: "Contemporary digital platforms are meticulously engineered to maximize user engagement, yet this commercial imperative often exacts a profound epistemic toll on democratic societies. By curating content tailored to reinforce preexisting ideological predilections, recommendation algorithms inadvertently insulate citizens from dissenting viewpoints. Over time, such epistemic insularity erodes the shared factual baseline essential for constructive civic discourse, transforming policy disagreements into irreconcilable moral antagonisms.",
+            ja: "現代のデジタルプラットフォームはユーザーの関与を最大化するよう緻密に設計されているが、この商業的至上命題はしばしば民主主義社会に深刻な認識論的代償を強いている。既存のイデオロギー的嗜好を強化するよう調整されたコンテンツを選別することで、推薦アルゴリズムは市民を異論の視点から無意識のうちに隔離してしまう。時が経つにつれ、こうした認識上の閉鎖性は建設的な市民的議論に不可欠な共通の事実基盤を侵食し、政策上の意見の相違を和解不可能な道徳的敵対関係へと変貌させる。"
+          },
+          {
+            en: "Proponents of minimal intervention contend that platform regulation infringes upon free expression and paternalistically curtails individual autonomy. Nevertheless, treating algorithmic amplification as neutral speech conflates passive transmission with active curation. Mitigating these corrosive effects requires compelling greater transparency in ranking architectures while cultivating media literacy, thereby empowering individuals to navigate information ecosystems with intellectual humility.",
+            ja: "最小限の介入を主張する論者は、プラットフォーム規制が表現の自由を侵害し、温情主義的に個人の自律性を制限すると論じる。それにもかかわらず、アルゴリズムによる拡散を中立的な言論として扱うことは、受動的な伝達と能動的な選別を混同している。これらの腐食的な影響を緩和するには、ランキング構造の透明性をより強く求めると同時にメディアリテラシーを育成し、それによって個人が知的な謙虚さを持って情報生態系を歩めるよう力を与えることが求められる。"
+          }
+        ],
+        vocab: [
+          { word: "epistemic", pos: "形容詞", meaning: "認識論的な・知識に関する", note: "英検1級の社会・哲学系長文で好まれるアカデミック語彙。" },
+          { word: "predilections", pos: "名詞", meaning: "強い好み・偏向・性向", note: "特定の考え方や物事を好む傾向を指す格調高い語。" },
+          { word: "insularity", pos: "名詞", meaning: "閉鎖性・島国根性・偏狭さ", note: "外部からの意見や影響を受け入れない孤立した状態。" },
+          { word: "corrosive", pos: "形容詞", meaning: "腐食性の・むしばむような", note: "物理的な腐食だけでなく、信頼や社会秩序を徐々に破壊する比喩でも頻出。" }
+        ]
+      },
+      {
+        id: 'sample-slang-2',
+        mode: 'slang',
+        createdAt: Date.now() - 1000 * 60 * 60 * 4,
+        titleEn: 'Why That Viral Coffee Spot Was Actually Mid',
+        paragraphs: [
+          {
+            en: "Okay, hear me out—I finally visited that aesthetic downtown cafe everyone on TikTok has been hyping up for months, and I hate to say it, but the place was totally mid. From the outside, the minimalist interior looked immaculate, and influencers were lined up down the block just to snap photos for their feeds. Naturally, I thought the matcha latte was going to slap.",
+            ja: "ちょっと聞いてよ。TikTokのみんなが何ヶ月も大絶賛してたダウンタウンのおしゃれカフェについに行ってきたんだけど、言いにくいけど正直かなり微妙だったんだよね。外から見るとミニマルな内装は完璧で、インフルエンサーたちがフィード用の写真を撮るためだけにブロックの端まで並んでた。だから当然、抹茶ラテも最高に美味しいんだろうなって期待してたわけ。"
+          },
+          {
+            en: "Spoiler alert: I paid nine dollars for a cup of lukewarm oat milk that tasted like grass clippings. To make matters worse, the playlist was aggressively loud, and the seating felt like sitting on concrete bricks. People really be paying premium prices just for the vibe nowadays. Skip the tourist trap and hit up the low-key corner bakery two streets over—their iced espresso actually hits different, no cap.",
+            ja: "ネタバレすると、草の切れ端みたいな味のぬるいオーツミルク1杯に9ドルも払う羽目になったよ。さらに悪いことに、店内のBGMは爆音だし、椅子はコンクリートのブロックに座ってるみたいな硬さ。最近の人って本当に「雰囲気」だけのために高いお金を払ってるよね。こんな観光客向けの罠はスルーして、2本先の通りにある控えめな角のベーカリーに行くべき。あそこのアイスエスプレッソこそマジで別格だから。"
+          }
+        ],
+        vocab: [
+          { word: "mid", pos: "形容詞", meaning: "微妙・普通以下・期待外れ", note: "middle（真ん中）が語源で、大絶賛されているものが実は大したことない時に使う。" },
+          { word: "aesthetic", pos: "形容詞", meaning: "映える・美的センスが高い", note: "SNS映えする洗練された雰囲気を指す形容詞的用法。" },
+          { word: "hits different", pos: "イディオム", meaning: "いつもと違って最高・格別に刺さる", note: "他のものとは一線を画す特別な良さがあるときの褒め言葉。" },
+          { word: "no cap", pos: "フレーズ", meaning: "マジで・嘘偽りなく", note: "文末や文頭に置いて発言の真実味を強調する。" }
+        ]
+      },
+      {
+        id: 'sample-toeic-2',
+        mode: 'toeic',
+        createdAt: Date.now() - 1000 * 60 * 60 * 5,
+        titleEn: 'Notice of Temporary Rail Suspension and Shuttle Alternatives',
+        paragraphs: [
+          {
+            en: "Commuters utilizing the Harborview Express Line are advised that rail service between Central Terminal and Westgate Station will be temporarily suspended throughout the upcoming weekend to accommodate essential signal modernization upgrades. Engineering crews will operate continuously from Friday at 11:30 P.M. until Monday at 4:30 A.M. so that regular weekday transit schedules remain unaffected.",
+            ja: "ハーバービュー急行線をご利用の通勤客の皆様にお知らせいたします。不可欠な信号近代化改修工事を実施するため、今週末にかけてセントラル・ターミナルとウェストゲート駅間の鉄道運行が一時休止されます。平日の通常ダイヤに影響が出ないよう、工事班は金曜日の午後11時30分から月曜日の午前4時30分まで連続して作業を行います。"
+          },
+          {
+            en: "During this maintenance window, complimentary express shuttle buses will depart every twelve minutes from the north plaza of each affected station. Passengers should anticipate an additional twenty-five minutes of travel time and plan their itineraries accordingly. Valid monthly rail passes and contactless transit cards will be honored aboard all replacement vehicles without supplementary fares. Updated timetables and boarding maps are accessible via our mobile application.",
+            ja: "この保守作業期間中、対象となる各駅の北側広場から12分間隔で無料の急行シャトルバスが発車します。乗客の皆様は移動時間が通常より約25分長くかかることを想定し、それに応じて旅程をご計画ください。有効な定期券および非接触型交通系ICカードは、追加料金なしで全代行車両にてそのままご利用いただけます。最新の時刻表と乗り場案内図は当社のモバイルアプリからご確認いただけます。"
+          }
+        ],
+        vocab: [
+          { word: "accommodate", pos: "動詞", meaning: "〜に対応させる・便宜を図る・収容する", note: "TOEICで最も多義的に使われる重要動詞の一つ。" },
+          { word: "complimentary", pos: "形容詞", meaning: "無料の・敬意を表する", note: "free of charge のビジネス表現。綴り（i）に注意。" },
+          { word: "itineraries", pos: "名詞", meaning: "旅程・旅行計画表", note: "出張や交通案内で頻出する名詞。" },
+          { word: "honored", pos: "動詞(受動態)", meaning: "（券やカードが）有効として受け入れられる", note: "honored aboard all vehicles で「全車両で利用可能」の意。" }
+        ]
+      },
+      {
+        id: 'sample-eiken1-2',
+        mode: 'eiken1',
+        createdAt: Date.now() - 1000 * 60 * 60 * 6,
+        titleEn: 'Rewilding Urban Landscapes and Ecological Resilience',
+        paragraphs: [
+          {
+            en: "For decades, conventional urban planning prioritized sterile monocultures of manicured turfgrass and ornamental non-native flora, inadvertently creating ecological deserts within densely populated metropolises. Recently, however, municipal ecologists have championed urban rewilding—a paradigm shift that reintroduces indigenous plant communities, restores fragmented riparian corridors, and permits spontaneous ecological succession within designated civic spaces.",
+            ja: "何十年もの間、従来の都市計画は手入れされた芝生や観賞用の外来植物からなる無菌的な単一栽培を優先し、人口密集都市の内部に無意識のうちに生態学的砂漠を生み出してきた。しかし近年、都市生態学者たちは「都市の再野生化（アーバン・リワイルディング）」を提唱している。これは在来植物群落を再導入し、分断された水辺の回廊を修復し、指定された公共空間内で自発的な生態遷移を許容するパラダイムシフトである。"
+          },
+          {
+            en: "Empirical studies indicate that biodiverse urban microhabitats mitigate the heat-island effect, enhance stormwater retention, and bolster pollinator populations severely depleted by suburban sprawl. Skeptics occasionally decry untamed vegetation as unsightly or conducive to pests, yet thoughtful landscape design easily reconciles aesthetic legibility with ecological vitality. Ultimately, reintegrating wild nature into cities fosters psychological well-being while fortifying municipal resilience against climate volatility.",
+            ja: "実証研究によれば、生物多様性に富んだ都市の微小生息地はヒートアイランド現象を緩和し、雨水の保水力を高め、郊外のスプロール現象によって激減した花粉媒介者の個体群を回復させる。懐疑派は時として手つかずの植生を見苦しい、あるいは害虫を招くと非難するが、思慮深い景観設計は美的な分かりやすさと生態学的活力を容易に両立させる。最終的に、野生の自然を都市に再統合することは精神的幸福を育むと同時に、気候変動の激しさに対する都市の回復力を強化する。"
+          }
+        ],
+        vocab: [
+          { word: "monocultures", pos: "名詞", meaning: "単一栽培・画一的な文化", note: "一種類の植物や作物だけを育てること。多様性の対義概念。" },
+          { word: "riparian", pos: "形容詞", meaning: "川岸の・水辺の", note: "環境科学・生態学の専門的な長文で頻出する形容詞。" },
+          { word: "decry", pos: "動詞", meaning: "公然と非難する・けなす", note: "英検1級の語彙問題・長文読解の両方で定番の動詞。" },
+          { word: "volatility", pos: "名詞", meaning: "変動の激しさ・不安定さ", note: "気候や金融市場などが予測不能に大きく揺れ動くこと。" }
+        ]
+      },
+      {
+        id: 'sample-slang-3',
+        mode: 'slang',
+        createdAt: Date.now() - 1000 * 60 * 60 * 7,
+        titleEn: 'Getting Ghosted After an Immaculate First Hangout',
+        paragraphs: [
+          {
+            en: "Dating in the modern era is genuinely wild, and nobody can convince me otherwise. Two weeks ago, I met someone at a mutual friend’s rooftop party, and we instantly clicked. We spent three hours talking about obscure indie bands, roasting terrible reality shows, and laughing nonstop. When we parted ways, they texted me immediately saying they had the best night ever and wanted to link up again soon.",
+            ja: "現代の恋愛事情ってマジでカオスだし、誰が何と言おうとそれは変わらないね。2週間前、共通の友達のルーフトップパーティーで知り合った人と一瞬で意気投合したんだ。無名のインディーズバンドの話をしたり、ひどいリアリティ番組にツッコミを入れたりして、3時間ずっと笑いっぱなしだった。別れた直後にも「人生で一番最高の夜だった、またすぐ会いたい」ってすぐメッセージが来たんだよ。"
+          },
+          {
+            en: "Fast-forward forty-eight hours, and they completely ghosted me. Left on delivered, zero explanation, vanished into thin air. At first, I was low-key shook and kept overthinking whether I had accidentally said something cringe. Then my bestie gave me a reality check: ghosting says everything about their communication skills and nothing about your worth. Brush it off and keep shining.",
+            ja: "ところが48時間後、完全に音信不通にされたんだ。未読無視のまま説明もゼロ、煙のように消えたわけ。最初はちょっとショックで、何かイタいこと言っちゃったかなって考えすぎてた。でも親友が現実を突きつけてくれたんだ。「音信不通にするのは相手のコミュニケーション能力の問題であって、あなたの価値とは一切関係ない」ってね。気持ちを切り替えて前を向こう。"
+          }
+        ],
+        vocab: [
+          { word: "clicked", pos: "動詞(過去)", meaning: "意気投合した・ウマが合った", note: "初対面でもカチッと歯車が合うように仲良くなること。" },
+          { word: "roasting", pos: "動名詞", meaning: "愛を持ってイジる・痛烈にツッコミを入れる", note: "コメディや友人同士で冗談交じりに茶化すこと。" },
+          { word: "left on delivered", pos: "フレーズ", meaning: "未読無視される", note: "メッセージアプリで「配信済み（Delivered）」のまま開かれない状態。" },
+          { word: "reality check", pos: "名詞", meaning: "現実を直視させる助言・冷静な指摘", note: "思い込みを覚まさせて現実的な視点を取り戻させること。" }
+        ]
+      },
+      {
+        id: 'sample-toeic-3',
+        mode: 'toeic',
+        createdAt: Date.now() - 1000 * 60 * 60 * 8,
+        titleEn: 'Strategic Partnership to Expand Cold-Chain Logistics',
+        paragraphs: [
+          {
+            en: "Vanguard Freight Solutions has announced a multi-year strategic alliance with Nordic Cold Storage to bolster temperature-controlled distribution networks across Northern Europe. As consumer demand for fresh pharmaceuticals and perishable organic produce accelerates, reliable cold-chain infrastructure has become a decisive competitive differentiator for multinational suppliers.",
+            ja: "バンガード・フレイト・ソリューションズ社は、北欧全域における温度管理配送ネットワークを強化するため、ノルディック・コールド・ストレージ社との複数年にわたる戦略的提携を発表した。新鮮な医薬品や傷みやすい有機農産物に対する消費者需要が加速する中、信頼性の高いコールドチェーン基盤は多国籍サプライヤーにとって決定的な競争上の差別化要因となっている。"
+          },
+          {
+            en: "Through this collaboration, Vanguard will integrate its proprietary real-time telemetry sensors into Nordic’s fleet of refrigerated warehouses and freight vehicles. Clients will gain granular visibility into shipment humidity, thermal stability, and estimated arrival times via an encrypted cloud dashboard. Joint operations are slated to commence in the second quarter, with pilot hubs launching in Rotterdam and Hamburg before expanding to twelve additional metropolitan distribution centers.",
+            ja: "この協業を通じて、バンガード社は自社開発のリアルタイム遠隔測定センサーをノルディック社の冷蔵倉庫および貨物車両群に統合する。顧客は暗号化されたクラウドダッシュボードを通じて、貨物の湿度、温度安定性、到着予定時刻を詳細に把握できるようになる。共同事業は第2四半期に開始予定であり、ロッテルダムとハンブルクで試験拠点を立ち上げた後、さらに12の主要都市配送センターへと拡大する。"
+          }
+        ],
+        vocab: [
+          { word: "bolster", pos: "動詞", meaning: "強化する・てこ入れする", note: "システムや業績などを支えて強くする際によく使われる。" },
+          { word: "perishable", pos: "形容詞", meaning: "腐りやすい・傷みやすい", note: "生鮮食品や医薬品などを説明する際の定番形容詞。" },
+          { word: "proprietary", pos: "形容詞", meaning: "独自開発の・特許権のある", note: "他社ではなく自社が独占的権利を持つ技術・製品を指す。" },
+          { word: "slated to", pos: "イディオム", meaning: "〜する予定である", note: "scheduled to の新聞・ビジネス記事らしい言い換え。" }
+        ]
+      },
+      {
+        id: 'sample-eiken1-3',
+        mode: 'eiken1',
+        createdAt: Date.now() - 1000 * 60 * 60 * 9,
+        titleEn: 'Neuroplasticity and the Cognitive Architecture of Bilingualism',
+        paragraphs: [
+          {
+            en: "Historically, mid-twentieth-century educators frequently cautioned that raising children in bilingual households would induce linguistic confusion and impede cognitive maturation. Subsequent breakthroughs in functional neuroimaging, however, have thoroughly debunked this antiquated assumption. Rather than partitioning the brain into isolated linguistic compartments, acquiring multiple languages activates both lexical systems simultaneously, compelling the prefrontal cortex to continuously arbitrate between competing representations.",
+            ja: "歴史的に見ると、20世紀半ばの教育者たちは、バイリンガル家庭で子どもを育てることは言語的混乱を招き認知的成熟を妨げると頻繁に警告していた。しかし、その後の機能的神経画像法における飛躍的進歩は、この時代遅れの思い込みを完全に覆した。脳を孤立した言語区画に分割するのではなく、複数の言語を習得することは双方の語彙体系を同時に活性化させ、前頭前皮質に競合する表象の間を絶えず調停させるのである。"
+          },
+          {
+            en: "This perpetual mental juggling strengthens executive control networks responsible for attentional switching, working memory, and inhibitory regulation. Moreover, longitudinal clinical evidence suggests that lifelong bilingualism builds substantial cognitive reserve, delaying the symptomatic onset of neurodegenerative disorders by several years even when underlying pathology is present. Far from burdening the mind, linguistic multiplicity exemplifies the remarkable adaptability of human neuroplasticity.",
+            ja: "この絶え間ない精神的な切り替え作業は、注意の転換、作業記憶、抑制制御を担う実行制御ネットワークを強化する。さらに、長期的な臨床証拠は、生涯にわたるバイリンガル経験が相当な認知的予備能を構築し、基礎的な病理が存在する場合であっても神経変性疾患の症状発症を数年遅らせることを示唆している。精神に負担をかけるどころか、言語的多様性は人間の神経可塑性の驚くべき適応力を体現しているのである。"
+          }
+        ],
+        vocab: [
+          { word: "impede", pos: "動詞", meaning: "妨げる・阻害する", note: "進行や発達を遅らせる意味の硬い動詞。" },
+          { word: "debunked", pos: "動詞(過去)", meaning: "（誤った通説や神話の）嘘を暴いた・論破した", note: "英検1級で非常に好まれる重要動詞。" },
+          { word: "arbitrate", pos: "動詞", meaning: "調停する・仲裁する", note: "対立・競合する二つのものの間に入って判断を下すこと。" },
+          { word: "neuroplasticity", pos: "名詞", meaning: "神経可塑性", note: "経験や学習によって脳の神経回路が構造的・機能的に変化する能力。" }
+        ]
+      }
+    ];
+
+    // ==================== アプリ状態管理 ====================
+    let state = {
+      passages: [],
+      vocab: [],
+      trashPassages: [],
+      trashVocab: [],
+      activeTab: 'library',
+      listFilter: 'all',
+      genMode: 'slang',
+      currentPassageId: null,
+      showJapanese: true,
+      fontSize: 'md',
+      accentMode: 'us',
+      speechRate: 1.0,
+      selectedWordObj: null,
+      selectedTokenIndex: 0,
+      passageTokens: [],
+      isSpeaking: false,
+      vocabSubMode: 'list',
+      flashcardIndex: 0
+    };
+
+    // ==================== 初期化・永続化 ====================
+    function loadState() {
+      try {
+        const savedPassages = localStorage.getItem(STORAGE_KEYS.PASSAGES);
+        if (savedPassages) {
+          const parsed = JSON.parse(savedPassages);
+          state.passages = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...SAMPLE_PASSAGES];
+        } else {
+          state.passages = [...SAMPLE_PASSAGES];
+        }
+        state.passages.forEach((p, i) => {
+          if (!p.createdAt) p.createdAt = Date.now() - i * 60000;
+        });
+
+        const savedVocab = localStorage.getItem(STORAGE_KEYS.VOCAB);
+        if (savedVocab) state.vocab = JSON.parse(savedVocab) || [];
+
+        const savedTrashP = localStorage.getItem(STORAGE_KEYS.TRASH_PASSAGES);
+        if (savedTrashP) state.trashPassages = JSON.parse(savedTrashP) || [];
+
+        const savedTrashV = localStorage.getItem(STORAGE_KEYS.TRASH_VOCAB);
+        if (savedTrashV) state.trashVocab = JSON.parse(savedTrashV) || [];
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          const s = JSON.parse(savedSettings);
+          if (typeof s.showJapanese === 'boolean') state.showJapanese = s.showJapanese;
+          if (['sm', 'md', 'lg'].includes(s.fontSize)) state.fontSize = s.fontSize;
+          if (['us', 'uk', 'in'].includes(s.accentMode)) state.accentMode = s.accentMode;
+          if ([0.75, 1.0, 1.25, 1.5].includes(s.speechRate)) state.speechRate = s.speechRate;
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        state.passages = [...SAMPLE_PASSAGES];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PASSAGES, JSON.stringify(state.passages));
+        localStorage.setItem(STORAGE_KEYS.VOCAB, JSON.stringify(state.vocab));
+        localStorage.setItem(STORAGE_KEYS.TRASH_PASSAGES, JSON.stringify(state.trashPassages));
+        localStorage.setItem(STORAGE_KEYS.TRASH_VOCAB, JSON.stringify(state.trashVocab));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+          showJapanese: state.showJapanese,
+          fontSize: state.fontSize,
+          accentMode: state.accentMode,
+          speechRate: state.speechRate
+        }));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // ==================== 通知＆確認ダイアログ ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'warn'
+          ? 'bg-amber-600 text-white'
+          : 'bg-slate-900 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('confirm-cancel-btn').onclick = close;
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    // ==================== タブ切り替え ====================
+    function switchTab(tab) {
+      stopSpeech();
+      state.activeTab = tab;
+
+      ['library', 'reader', 'vocab', 'trash'].forEach(v => {
+        const sec = document.getElementById(`view-${v}`);
+        if (sec) sec.classList.toggle('hidden', v !== tab);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab || (tab === 'reader' && btn.dataset.nav === 'library');
+        btn.className = active
+          ? 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-2xs'
+          : 'nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.nav === tab || (tab === 'reader' && btn.dataset.nav === 'library');
+        btn.className = active
+          ? 'nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-indigo-600'
+          : 'nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-xs font-bold text-slate-500';
+      });
+
+      if (tab === 'library') renderPassageList();
+      if (tab === 'vocab') renderVocabView();
+      if (tab === 'trash') renderTrashView();
+    }
+
+    function backToLibrary() {
+      switchTab('library');
+    }
+
+    // ==================== 長文リスト（3列・1行タイトル・日時順）＆AI生成 ====================
+    function formatDateTime(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${y}/${m}/${day} ${hh}:${mm}`;
+    }
+
+    function setListFilter(filter) {
+      state.listFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition'
+          : 'filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+      });
+      renderPassageList();
+    }
+
+    function renderPassageList() {
+      const grid = document.getElementById('passage-grid');
+      const baseList = state.listFilter === 'all'
+        ? [...state.passages]
+        : state.passages.filter(p => p.mode === state.listFilter);
+
+      // 生成日時の新しい順にソート
+      const filtered = baseList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      document.getElementById('passage-count-badge').textContent = `${filtered.length}件`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-sm">
+            該当する長文がありません。下のフォームから新しい長文を作成してみましょう！
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const meta = MODE_META[p.mode] || MODE_META.slang;
+        const dateStr = formatDateTime(p.createdAt);
+        return `
+          <div onclick="openPassage('${p.id}')" class="group bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 hover:shadow-md p-3 sm:p-4 transition cursor-pointer flex flex-col justify-between gap-2.5 min-w-0">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-lg truncate ${meta.badgeClass}">${meta.label}</span>
+                <button type="button" onclick="event.stopPropagation(); movePassageToTrash('${p.id}')" title="ゴミ箱へ移動" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition">
+                  🗑️
+                </button>
+              </div>
+              <h3 class="font-bold text-slate-900 group-hover:text-indigo-700 text-xs sm:text-sm leading-snug truncate transition" title="${escapeAttr(p.titleEn)}">
+                ${escapeHtml(p.titleEn)}
+              </h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[10px] sm:text-[11px] gap-1">
+              <span class="font-medium text-slate-400 truncate">🕒 ${dateStr}</span>
+              <span class="font-bold text-indigo-600 shrink-0 group-hover:translate-x-0.5 transition">読む →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectGenMode(mode) {
+      state.genMode = mode;
+      document.querySelectorAll('.gen-mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'gen-mode-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700 transition'
+          : 'gen-mode-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+      });
+    }
+
+    function buildAiPassage(topic, mode) {
+      const cleanTopic = topic.trim() || 'Modern Trends';
+      const id = 'ai-' + Date.now();
+      const createdAt = Date.now();
+
+      if (mode === 'slang') {
+        return {
+          id,
+          mode: 'slang',
+          createdAt,
+          titleEn: `Real Talk: Why Everyone Is Obsessed With ${cleanTopic} Right Now`,
+          paragraphs: [
+            {
+              en: `Okay, can we talk about how ${cleanTopic} literally took over my entire feed overnight? Every single creator I follow is posting hot takes, ranking tiers, and acting like they discovered the secret to life. At first, I thought the whole hype was super cringe and just another passing phase designed for quick clout. Honestly, I was ready to scroll right past and keep it moving.`,
+              ja: `ちょっと聞いてほしいんだけど、「${cleanTopic}」が一晩で私のSNSフィードを完全に埋め尽くした件について語っていい？フォローしてるクリエイター全員が熱い持論やランキングを投稿して、まるで人生の秘密を発見したかのように振る舞ってるんだよね。最初はただの注目稼ぎの一過性のブームで、正直かなりイタいなって思ってた。そのままスクロールしてスルーする気満々だったんだ。`
+            },
+            {
+              en: `Then my bestie convinced me to actually dive into ${cleanTopic} over the weekend, and I have to admit—it low-key slaps. Once you get past the noisy gatekeepers online, the community is genuinely chill and super welcoming. Sometimes you have to drop the skepticism, touch some grass, and experience things firsthand before calling them overrated. No cap, this might be my favorite obsession of the year so far.`,
+              ja: `でも週末に親友に説得されて実際に「${cleanTopic}」に触れてみたら、認めざるを得ないんだけど、これがひそかに最高だったんだよね。ネット上のうるさい古参ファンさえ気にしなければ、コミュニティは本当に落ち着いていて温かく迎えてくれる。時には疑うのをやめて外に出て、過大評価だと決めつける前に自分で体験してみるのが大事だね。マジで、今年一番ハマりそうな予感がしてるよ。`
+            }
+          ],
+          vocab: [
+            { word: "hot takes", pos: "名詞(複数)", meaning: "話題のトピックに対する大胆・刺激的な意見", note: "SNSで議論を呼ぶような率直なコメントを指す。" },
+            { word: "gatekeepers", pos: "名詞(複数)", meaning: "新参者を排除しようとする古参ファン", note: "「にわか」を批判して知識を独占しようとする人を指すスラング。" },
+            { word: "touch some grass", pos: "イディオム", meaning: "ネットから離れて現実世界に触れる", note: "SNSに夢中になりすぎている人への定番フレーズ。" },
+            { word: "no cap", pos: "フレーズ", meaning: "嘘偽りなく・マジで", note: "発言が本気であることを強調する口語表現。" }
+          ]
+        };
+      }
+
+      if (mode === 'toeic') {
+        return {
+          id,
+          mode: 'toeic',
+          createdAt,
+          titleEn: `Corporate Initiative: Integrating ${cleanTopic} Into Operations`,
+          paragraphs: [
+            {
+              en: `To maintain a competitive advantage in an evolving global market, our executive committee has authorized a comprehensive review of ${cleanTopic} across all domestic and international divisions. Preliminary findings indicate that adopting standardized frameworks related to ${cleanTopic} could substantially reduce operational bottlenecks while improving cross-departmental accountability and client retention.`,
+              ja: `変化し続ける世界市場で競争優位性を維持するため、当社の役員会は国内外の全部門において「${cleanTopic}」に関する包括的な見直しを承認した。初期調査の結果、「${cleanTopic}」に関連する標準化された枠組みを導入することで、業務上の停滞要因を大幅に削減しつつ、部門間の説明責任と顧客維持率を向上できる可能性が示されている。`
+            },
+            {
+              en: `Beginning next quarter, regional directors will collaborate with external consultants to establish measurable performance benchmarks and allocate dedicated budgets for staff training. All department heads are requested to submit their preliminary implementation timelines by Friday afternoon so that resource allocation can be finalized prior to the annual shareholders meeting.`,
+              ja: `来四半期より、各地域のディレクターは外部コンサルタントと協力し、測定可能な業績評価基準を策定するとともに、社員研修のための専用予算を配分する予定である。年次株主総会に先立ち資源配分を最終決定できるよう、すべての部門長は金曜日の午後までに初期導入スケジュールを提出することが求められている。`
+            }
+          ],
+          vocab: [
+            { word: "authorized", pos: "動詞(過去)", meaning: "正式に承認した・権限を与えた", note: "ビジネス文書で役員会や上層部が許可を出す際の定番語。" },
+            { word: "preliminary", pos: "形容詞", meaning: "予備的な・初期の・暫定的な", note: "preliminary findings（初期調査結果）の形で頻出。" },
+            { word: "accountability", pos: "名詞", meaning: "説明責任・業務遂行の責任", note: "企業統治やマネジメント文脈で非常に重要な名詞。" },
+            { word: "allocate", pos: "動詞", meaning: "（予算・資源などを）割り当てる・配分する", note: "TOEICパート5〜7で頻出する最重要ビジネス動詞の一つ。" }
+          ]
+        };
+      }
+
+      return {
+        id,
+        mode: 'eiken1',
+        createdAt,
+        titleEn: `Critical Perspectives on ${cleanTopic} in Contemporary Society`,
+        paragraphs: [
+          {
+            en: `The rapid proliferation of discourse surrounding ${cleanTopic} has prompted scholars and policymakers alike to reconsider long-standing assumptions about institutional resilience and social cohesion. While proponents herald ${cleanTopic} as an unprecedented catalyst for systemic reform, critics caution that unbridled enthusiasm risks obscuring structural inequities and exacerbating existing vulnerabilities among marginalized populations.`,
+            ja: `「${cleanTopic}」をめぐる議論の急速な広がりは、学者や政策立案者の双方に対し、制度的回復力や社会的結束に関する長年の前提を再考させる契機となっている。推進派が「${cleanTopic}」を構造改革に向けた前例のない触媒として称賛する一方で、批判派は歯止めのない熱狂が構造的不平等を覆い隠し、社会的弱者の既存の脆弱性をさらに悪化させる危険があると警告している。`
+          },
+          {
+            en: `Navigating this complex terrain requires moving beyond simplistic binary narratives toward a more nuanced ethical framework. Empirical scrutiny suggests that the ultimate societal impact of ${cleanTopic} depends less on technological or theoretical novelty than on transparent governance, equitable distribution of benefits, and sustained democratic deliberation.`,
+            ja: "この複雑な領域の舵を取るには、単純化された二元論的な語り口を超え、より繊細な倫理的枠組みへと移行することが求められる。実証的な精査が示唆するのは、その最終的な社会的影響が技術的・理論的な目新しさよりも、透明性の高いガバナンス、利益の公平な分配、そして継続的な民主的熟議に大きく依存しているということである。"
+          }
+        ],
+        vocab: [
+          { word: "proliferation", pos: "名詞", meaning: "急増・拡散・蔓延", note: "英検1級の長文で情報・技術・議論などが急速に広がる際によく使われる。" },
+          { word: "catalyst", pos: "名詞", meaning: "触媒・変化を引き起こすきっかけ", note: "社会変革や議論を加速させる要因を表す比喩表現。" },
+          { word: "unbridled", pos: "形容詞", meaning: "抑制されない・歯止めのない", note: "感情や熱狂がコントロールを失っている様子を表す格調高い形容詞。" },
+          { word: "deliberation", pos: "名詞", meaning: "熟議・慎重な討議", note: "democratic deliberation（民主的熟議）は政治・社会系長文の頻出コロケーション。" }
+        ]
+      };
+    }
+
+    // ==================== リーダー画面・単語タップ＆音声再生 ====================
+    function openPassage(id) {
+      const passage = state.passages.find(p => p.id === id);
+      if (!passage) return;
+
+      stopSpeech();
+      state.currentPassageId = id;
+      state.selectedWordObj = null;
+      state.selectedTokenIndex = 0;
+
+      const meta = MODE_META[passage.mode] || MODE_META.slang;
+      const badge = document.getElementById('reader-mode-badge');
+      badge.className = `text-xs font-bold px-2.5 py-1 rounded-lg ${meta.badgeClass}`;
+      badge.textContent = `${meta.label}${passage.createdAt ? '  ・  🕒 ' + formatDateTime(passage.createdAt) : ''}`;
+      document.getElementById('reader-title-en').textContent = passage.titleEn;
+
+      renderReaderParagraphs(passage);
+      renderReaderVocabList(passage);
+      resetQuickDictUI();
+      syncReaderControlsUI();
+
+      switchTab('reader');
+    }
+
+    function renderReaderParagraphs(passage) {
+      const container = document.getElementById('reader-paragraphs');
+      state.passageTokens = [];
+      let globalTokenIdx = 0;
+
+      const sizeClass = state.fontSize === 'sm'
+        ? 'text-base leading-relaxed'
+        : state.fontSize === 'lg'
+          ? 'text-xl sm:text-2xl leading-loose'
+          : 'text-lg sm:text-xl leading-relaxed';
+
+      container.innerHTML = passage.paragraphs.map((para, pIdx) => {
+        const rawWords = para.en.split(/\s+/).filter(Boolean);
+        const tokensHtml = rawWords.map(raw => {
+          const idx = globalTokenIdx++;
+          const clean = raw.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, '');
+          state.passageTokens.push({ idx, raw, clean });
+          return `<span class="word-token" data-token-idx="${idx}" onclick="handleWordTap(${idx})">${escapeHtml(raw)}</span>`;
+        }).join(' ');
+
+        const jaBlock = state.showJapanese
+          ? `<p class="mt-3 pt-3 border-t border-slate-100 text-sm text-slate-600 leading-relaxed bg-slate-50/70 rounded-xl p-3">${escapeHtml(para.ja)}</p>`
+          : '';
+
+        return `
+          <div class="paragraph-block" data-para-idx="${pIdx}">
+            <div class="font-serif-reading text-slate-900 ${sizeClass}">${tokensHtml}</div>
+            ${jaBlock}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderReaderVocabList(passage) {
+      const list = document.getElementById('reader-vocab-list');
+      list.innerHTML = (passage.vocab || []).map(v => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-indigo-700 text-sm">${escapeHtml(v.word)}</span>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">${escapeHtml(v.pos)}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-800">${escapeHtml(v.meaning)}</div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">${escapeHtml(v.note || '')}</p>
+          </div>
+          <button type="button" onclick="saveVocabDirect('${escapeAttr(v.word)}', '${escapeAttr(v.pos)}', '${escapeAttr(v.meaning)}', '${escapeAttr(v.note || '')}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 text-xs font-bold transition">
+            ＋保存
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function resetQuickDictUI() {
+      document.getElementById('dict-empty-state').classList.remove('hidden');
+      document.getElementById('dict-active-state').classList.add('hidden');
+      document.getElementById('dict-active-state').classList.remove('flex');
+    }
+
+    function lookupWordInfo(cleanWord) {
+      const lower = cleanWord.toLowerCase();
+      const passage = state.passages.find(p => p.id === state.currentPassageId);
+
+      if (passage && Array.isArray(passage.vocab)) {
+        const foundInPassage = passage.vocab.find(v =>
+          v.word.toLowerCase() === lower || v.word.toLowerCase().includes(lower)
+        );
+        if (foundInPassage) {
+          return {
+            word: cleanWord,
+            pos: foundInPassage.pos,
+            meaning: foundInPassage.meaning,
+            note: foundInPassage.note
+          };
+        }
+      }
+
+      if (MINI_DICT[lower]) {
+        return {
+          word: cleanWord,
+          pos: MINI_DICT[lower].pos,
+          meaning: MINI_DICT[lower].meaning,
+          note: MINI_DICT[lower].note
+        };
+      }
+
+      return {
+        word: cleanWord,
+        pos: '単語',
+        meaning: `「${cleanWord}」の文脈上の意味（タップで単語帳に保存可能）`,
+        note: 'そのまま単語帳に保存して後で復習リストに加えることができます。'
+      };
+    }
+
+    function handleWordTap(tokenIdx) {
+      const token = state.passageTokens[tokenIdx];
+      if (!token) return;
+
+      state.selectedTokenIndex = tokenIdx;
+
+      document.querySelectorAll('.word-token.selected-word').forEach(el => el.classList.remove('selected-word'));
+      const el = document.querySelector(`.word-token[data-token-idx="${tokenIdx}"]`);
+      if (el) el.classList.add('selected-word');
+
+      const wordToLookup = token.clean || token.raw;
+      const info = lookupWordInfo(wordToLookup);
+      state.selectedWordObj = info;
+
+      document.getElementById('dict-empty-state').classList.add('hidden');
+      const activeBox = document.getElementById('dict-active-state');
+      activeBox.classList.remove('hidden');
+      activeBox.classList.add('flex');
+
+      document.getElementById('dict-word').textContent = info.word;
+      document.getElementById('dict-pos').textContent = info.pos;
+      document.getElementById('dict-meaning').textContent = info.meaning;
+      document.getElementById('dict-note').textContent = info.note || '';
+
+      const tapPlayEnabled = document.getElementById('tap-to-play-toggle').checked;
+      if (tapPlayEnabled) {
+        speakFromTokenIndex(tokenIdx);
+      }
+    }
+
+    function playFromSelectedWord() {
+      speakFromTokenIndex(state.selectedTokenIndex || 0);
+    }
+
+    // ==================== Web Speech API 音声エンジン ====================
+    function pickVoiceForAccent(accentKey) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length === 0) return null;
+
+      const cfg = ACCENT_MODES[accentKey] || ACCENT_MODES.us;
+      for (const hint of cfg.voiceHints) {
+        const match = voices.find(v =>
+          v.name.toLowerCase().includes(hint.toLowerCase()) ||
+          v.lang.toLowerCase().includes(hint.toLowerCase())
+        );
+        if (match) return match;
+      }
+      return voices.find(v => v.lang.toLowerCase().startsWith('en')) || voices[0];
+    }
+
+    function updateActiveVoiceBadge() {
+      const label = document.getElementById('active-voice-label');
+      if (!label) return;
+      const cfg = ACCENT_MODES[state.accentMode] || ACCENT_MODES.us;
+      const v = pickVoiceForAccent(state.accentMode);
+      label.textContent = v ? `${cfg.label} (${v.name})` : `${cfg.label} 音声モード`;
+    }
+
+    function speakFromTokenIndex(startIndex) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声読み上げに対応していません', 'warn');
+        return;
+      }
+
+      stopSpeech();
+
+      const slice = state.passageTokens.slice(startIndex);
+      if (slice.length === 0) return;
+
+      let cursor = 0;
+      const charOffsets = [];
+      const textToSpeak = slice.map(t => {
+        const start = cursor;
+        cursor += t.raw.length + 1;
+        charOffsets.push({ tokenIdx: t.idx, start });
+        return t.raw;
+      }).join(' ');
+
+      const cfg = ACCENT_MODES[state.accentMode] || ACCENT_MODES.us;
+      const utter = new SpeechSynthesisUtterance(textToSpeak);
+      utter.lang = cfg.lang;
+      utter.pitch = cfg.pitch;
+      utter.rate = Math.min(2.0, Math.max(0.5, state.speechRate * cfg.rateScale));
+
+      const chosenVoice = pickVoiceForAccent(state.accentMode);
+      if (chosenVoice) utter.voice = chosenVoice;
+
+      utter.onstart = () => {
+        state.isSpeaking = true;
+        syncPlayButtonUI();
+        highlightSpeakingToken(startIndex);
+      };
+
+      utter.onboundary = (event) => {
+        if (typeof event.charIndex === 'number') {
+          let currentIdx = startIndex;
+          for (let i = 0; i < charOffsets.length; i++) {
+            if (charOffsets[i].start <= event.charIndex) {
+              currentIdx = charOffsets[i].tokenIdx;
+            } else {
+              break;
+            }
+          }
+          highlightSpeakingToken(currentIdx);
+        }
+      };
+
+      utter.onend = () => {
+        state.isSpeaking = false;
+        clearSpeakingHighlight();
+        syncPlayButtonUI();
+      };
+
+      utter.onerror = () => {
+        state.isSpeaking = false;
+        clearSpeakingHighlight();
+        syncPlayButtonUI();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSingleWord(word) {
+      if (!('speechSynthesis' in window) || !word) return;
+      window.speechSynthesis.cancel();
+      const cfg = ACCENT_MODES[state.accentMode] || ACCENT_MODES.us;
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = cfg.lang;
+      utter.pitch = cfg.pitch;
+      utter.rate = state.speechRate;
+      const chosenVoice = pickVoiceForAccent(state.accentMode);
+      if (chosenVoice) utter.voice = chosenVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function togglePlayFromStart() {
+      if (state.isSpeaking) {
+        stopSpeech();
+      } else {
+        speakFromTokenIndex(0);
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.isSpeaking = false;
+      clearSpeakingHighlight();
+      syncPlayButtonUI();
+    }
+
+    function highlightSpeakingToken(tokenIdx) {
+      clearSpeakingHighlight();
+      const el = document.querySelector(`.word-token[data-token-idx="${tokenIdx}"]`);
+      if (el) el.classList.add('speaking-word');
+    }
+
+    function clearSpeakingHighlight() {
+      document.querySelectorAll('.word-token.speaking-word').forEach(el => el.classList.remove('speaking-word'));
+    }
+
+    function syncPlayButtonUI() {
+      const icon = document.getElementById('tts-play-icon');
+      const label = document.getElementById('tts-play-label');
+      if (!icon || !label) return;
+      if (state.isSpeaking) {
+        icon.textContent = '⏸';
+        label.textContent = '再生中（停止）';
+      } else {
+        icon.textContent = '▶';
+        label.textContent = '最初から再生';
+      }
+    }
+
+    function toggleJapanese() {
+      state.showJapanese = !state.showJapanese;
+      saveState();
+      syncReaderControlsUI();
+      const passage = state.passages.find(p => p.id === state.currentPassageId);
+      if (passage) renderReaderParagraphs(passage);
+    }
+
+    function setFontSize(size) {
+      state.fontSize = size;
+      saveState();
+      syncReaderControlsUI();
+      const passage = state.passages.find(p => p.id === state.currentPassageId);
+      if (passage) renderReaderParagraphs(passage);
+    }
+
+    function setAccentMode(accent) {
+      state.accentMode = accent;
+      saveState();
+      syncReaderControlsUI();
+      updateActiveVoiceBadge();
+      if (state.isSpeaking) {
+        speakFromTokenIndex(state.selectedTokenIndex || 0);
+      }
+    }
+
+    function setSpeechRate(rate) {
+      state.speechRate = rate;
+      saveState();
+      syncReaderControlsUI();
+      if (state.isSpeaking) {
+        speakFromTokenIndex(state.selectedTokenIndex || 0);
+      }
+    }
+
+    function syncReaderControlsUI() {
+      const jaBtn = document.getElementById('toggle-ja-btn');
+      if (jaBtn) {
+        jaBtn.textContent = state.showJapanese ? '和訳: ON' : '和訳: OFF';
+        jaBtn.className = state.showJapanese
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-indigo-600 text-white border-indigo-600'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+      }
+
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        const active = btn.dataset.size === state.fontSize;
+        btn.className = active
+          ? 'font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-900'
+          : 'font-size-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+      });
+
+      document.querySelectorAll('.accent-btn').forEach(btn => {
+        const active = btn.dataset.accent === state.accentMode;
+        btn.className = active
+          ? 'accent-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition'
+          : 'accent-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+      });
+
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const active = parseFloat(btn.dataset.rate) === state.speechRate;
+        btn.className = active
+          ? 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-2xs'
+          : 'rate-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600';
+      });
+    }
+
+    // ==================== 単語帳管理 ====================
+    function saveCurrentWordToVocab() {
+      if (!state.selectedWordObj) return;
+      const { word, pos, meaning, note } = state.selectedWordObj;
+      saveVocabDirect(word, pos, meaning, note);
+    }
+
+    function saveVocabDirect(word, pos, meaning, note) {
+      const exists = state.vocab.some(v => v.word.toLowerCase() === word.toLowerCase());
+      if (exists) {
+        showToast(`「${word}」はすでに単語帳に登録されています`, 'warn');
+        return;
+      }
+      state.vocab.unshift({
+        id: 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        word,
+        pos,
+        meaning,
+        note,
+        addedAt: Date.now()
+      });
+      saveState();
+      updateBadges();
+      showToast(`「${word}」を単語帳に保存しました！`, 'success');
+    }
+
+    function setVocabSubMode(mode) {
+      state.vocabSubMode = mode;
+      const listBtn = document.getElementById('vocab-mode-list-btn');
+      const cardBtn = document.getElementById('vocab-mode-card-btn');
+      listBtn.className = mode === 'list'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 transition';
+      cardBtn.className = mode === 'flashcard'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-50 transition';
+      renderVocabView();
+    }
+
+    function renderVocabView() {
+      const listContainer = document.getElementById('vocab-list-container');
+      const cardContainer = document.getElementById('vocab-flashcard-container');
+
+      if (state.vocab.length === 0) {
+        listContainer.classList.remove('hidden');
+        cardContainer.classList.add('hidden');
+        listContainer.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-sm">
+            まだ単語が保存されていません。長文リーダーで単語をタップして追加してみましょう！
+          </div>
+        `;
+        return;
+      }
+
+      if (state.vocabSubMode === 'list') {
+        listContainer.classList.remove('hidden');
+        cardContainer.classList.add('hidden');
+        listContainer.innerHTML = state.vocab.map(v => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-indigo-700 text-base">${escapeHtml(v.word)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(v.pos)}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="speakSingleWord('${escapeAttr(v.word)}')" title="発音" class="w-7 h-7 rounded-lg text-slate-500 hover:bg-slate-100 flex items-center justify-center text-xs">🔊</button>
+                  <button type="button" onclick="moveVocabToTrash('${v.id}')" title="ゴミ箱へ移動" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center text-xs">🗑️</button>
+                </div>
+              </div>
+              <div class="text-sm font-bold text-slate-900">${escapeHtml(v.meaning)}</div>
+              <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(v.note || '')}</p>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        listContainer.classList.add('hidden');
+        cardContainer.classList.remove('hidden');
+        if (state.flashcardIndex >= state.vocab.length) state.flashcardIndex = 0;
+        renderFlashcard();
+      }
+    }
+
+    function renderFlashcard() {
+      const item = state.vocab[state.flashcardIndex];
+      if (!item) return;
+      document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+      document.getElementById('flashcard-counter').textContent = `${state.flashcardIndex + 1} / ${state.vocab.length}`;
+      document.getElementById('fc-front-word').textContent = item.word;
+      document.getElementById('fc-back-pos').textContent = item.pos;
+      document.getElementById('fc-back-meaning').textContent = item.meaning;
+      document.getElementById('fc-back-note').textContent = item.note || '';
+    }
+
+    function flipFlashcard() {
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180');
+    }
+
+    function prevFlashcard() {
+      state.flashcardIndex = (state.flashcardIndex - 1 + state.vocab.length) % state.vocab.length;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      state.flashcardIndex = (state.flashcardIndex + 1) % state.vocab.length;
+      renderFlashcard();
+    }
+
+    // ==================== ゴミ箱（一時保管・復元・完全削除） ====================
+    function movePassageToTrash(id) {
+      const idx = state.passages.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const [removed] = state.passages.splice(idx, 1);
+      removed.deletedAt = Date.now();
+      state.trashPassages.unshift(removed);
+      saveState();
+      updateBadges();
+      renderPassageList();
+      showToast('長文をゴミ箱に移動しました');
+    }
+
+    function moveVocabToTrash(id) {
+      const idx = state.vocab.findIndex(v => v.id === id);
+      if (idx === -1) return;
+      const [removed] = state.vocab.splice(idx, 1);
+      removed.deletedAt = Date.now();
+      state.trashVocab.unshift(removed);
+      saveState();
+      updateBadges();
+      renderVocabView();
+      showToast('単語をゴミ箱に移動しました');
+    }
+
+    function restorePassageFromTrash(id) {
+      const idx = state.trashPassages.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const [item] = state.trashPassages.splice(idx, 1);
+      delete item.deletedAt;
+      state.passages.unshift(item);
+      saveState();
+      updateBadges();
+      renderTrashView();
+      showToast('長文をリストに復元しました！', 'success');
+    }
+
+    function restoreVocabFromTrash(id) {
+      const idx = state.trashVocab.findIndex(v => v.id === id);
+      if (idx === -1) return;
+      const [item] = state.trashVocab.splice(idx, 1);
+      delete item.deletedAt;
+      state.vocab.unshift(item);
+      saveState();
+      updateBadges();
+      renderTrashView();
+      showToast('単語を単語帳に復元しました！', 'success');
+    }
+
+    function deletePassagePermanently(id) {
+      state.trashPassages = state.trashPassages.filter(p => p.id !== id);
+      saveState();
+      updateBadges();
+      renderTrashView();
+      showToast('長文を完全に削除しました');
+    }
+
+    function deleteVocabPermanently(id) {
+      state.trashVocab = state.trashVocab.filter(v => v.id !== id);
+      saveState();
+      updateBadges();
+      renderTrashView();
+      showToast('単語を完全に削除しました');
+    }
+
+    function confirmEmptyTrash() {
+      const total = state.trashPassages.length + state.trashVocab.length;
+      if (total === 0) return;
+      openConfirmModal(
+        'ゴミ箱を空にする',
+        `ゴミ箱内の長文 ${state.trashPassages.length}件 と単語 ${state.trashVocab.length}件 を完全に削除しますか？この操作は取り消せません。`,
+        () => {
+          state.trashPassages = [];
+          state.trashVocab = [];
+          saveState();
+          updateBadges();
+          renderTrashView();
+          showToast('ゴミ箱を空にしました');
+        }
+      );
+    }
+
+    function renderTrashView() {
+      const container = document.getElementById('trash-container');
+      const total = state.trashPassages.length + state.trashVocab.length;
+      document.getElementById('trash-total-badge').textContent = `${total}件`;
+      document.getElementById('empty-trash-btn').disabled = total === 0;
+      document.getElementById('empty-trash-btn').classList.toggle('opacity-40', total === 0);
+
+      if (total === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-500 text-sm">
+            ゴミ箱は空です。削除した長文や単語はここに一時保管されます。
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      if (state.trashPassages.length > 0) {
+        html += `
+          <div class="space-y-3">
+            <h2 class="text-sm font-bold text-slate-700">削除された長文（${state.trashPassages.length}件）</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${state.trashPassages.map(p => {
+                const meta = MODE_META[p.mode] || MODE_META.slang;
+                return `
+                  <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded ${meta.badgeClass}">${meta.label}</span>
+                      <div class="font-bold text-slate-900 text-sm truncate mt-1.5">${escapeHtml(p.titleEn)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="restorePassageFromTrash('${p.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">復元</button>
+                      <button type="button" onclick="deletePassagePermanently('${p.id}')" class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs font-bold transition">完全削除</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.trashVocab.length > 0) {
+        html += `
+          <div class="space-y-3">
+            <h2 class="text-sm font-bold text-slate-700">削除された単語（${state.trashVocab.length}件）</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${state.trashVocab.map(v => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-900 text-sm">${escapeHtml(v.word)}</div>
+                    <div class="text-xs text-slate-500 truncate">${escapeHtml(v.meaning)}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="restoreVocabFromTrash('${v.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">復元</button>
+                    <button type="button" onclick="deleteVocabPermanently('${v.id}')" class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs font-bold transition">削除</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function updateBadges() {
+      const vocabCount = state.vocab.length;
+      const trashCount = state.trashPassages.length + state.trashVocab.length;
+
+      document.getElementById('nav-vocab-badge').textContent = vocabCount;
+      document.getElementById('mobile-vocab-count').textContent = vocabCount;
+
+      const trashBadge = document.getElementById('nav-trash-badge');
+      trashBadge.textContent = trashCount;
+      trashBadge.classList.toggle('hidden', trashCount === 0);
+      document.getElementById('mobile-trash-count').textContent = trashCount;
+    }
+
+    // ==================== ユーティリティ ====================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // ==================== イベント登録＆起動 ====================
+    document.getElementById('ai-generate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('topic-input');
+      const topic = input.value.trim();
+      if (!topic) return;
+
+      const newPassage = buildAiPassage(topic, state.genMode);
+      state.passages.unshift(newPassage);
+      saveState();
+      input.value = '';
+      renderPassageList();
+      showToast('約200語の長文を作成しました！', 'success');
+      openPassage(newPassage.id);
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        updateActiveVoiceBadge();
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateBadges();
+      switchTab('library');
+      updateActiveVoiceBadge();
+    });
+  </script>
+</body>
+</html>
