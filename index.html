@@ -355,8 +355,10 @@
       "flex": { pos: "動詞/名詞", meaning: "見せびらかす・自慢する" },
       "clout": { pos: "名詞", meaning: "影響力・SNSでの人気や注目" },
       "low-key": { pos: "副詞/形容詞", meaning: "控えめに・実はひそかに" },
+      "lowkey": { pos: "副詞/形容詞", meaning: "控えめに・実はひそかに" },
       "ghosted": { pos: "動詞(過去)", meaning: "急に連絡を絶った・音信不通にした" },
       "slaps": { pos: "動詞", meaning: "最高に良い・ヤバいくらいイケてる" },
+      "slap": { pos: "動詞", meaning: "最高に良い・ヤバいくらいイケてる" },
       "cap": { pos: "名詞", meaning: "嘘・大げさな話" },
       "shook": { pos: "形容詞", meaning: "衝撃を受けた・動揺した" },
       "immaculate": { pos: "形容詞", meaning: "完璧な・非の打ちどころがない" },
@@ -373,196 +375,123 @@
       "perennial": { pos: "形容詞", meaning: "絶え間ない・長年の" },
       "tenuous": { pos: "形容詞", meaning: "希薄な・根拠の薄い・脆弱な" },
       "scrutiny": { pos: "名詞", meaning: "綿密な調査・精査" },
-      "deliberation": { pos: "名詞", meaning: "熟議・慎重な討議" }
+      "deliberation": { pos: "名詞", meaning: "熟議・慎重な討議" },
+      "yo": { pos: "間投詞", meaning: "なあ・おい（呼びかけ）" },
+      "bruh": { pos: "間投詞", meaning: "マジかよ・おいおい" },
+      "legit": { pos: "副詞/形容詞", meaning: "マジで・ガチで・本物の" },
+      "buddies": { pos: "名詞(複数)", meaning: "ダチ・仲間" },
+      "homies": { pos: "名詞(複数)", meaning: "地元の仲間・親友" },
+      "petty": { pos: "形容詞", meaning: "くだらない・心が狭い" },
+      "drama": { pos: "名詞", meaning: "揉め事・騒動" },
+      "receipts": { pos: "名詞(複数)", meaning: "証拠・スクショなどの裏付け" },
+      "shade": { pos: "名詞", meaning: "嫌味・遠回しな悪口" },
+      "deadass": { pos: "副詞/形容詞", meaning: "ガチで・本気で" },
+      "pressed": { pos: "形容詞", meaning: "イライラしている・ムキになっている" },
+      "sketchy": { pos: "形容詞", meaning: "怪しい・胡散臭い" },
+      "fomo": { pos: "名詞", meaning: "取り残される恐怖・流行に乗り遅れる不安" },
+      "wreck": { pos: "動詞", meaning: "台無しにする・壊す" },
+      "beef": { pos: "名詞", meaning: "揉め事・対立・不満" },
+      "squash": { pos: "動詞", meaning: "（揉め事を）終わらせる・鎮める" },
+      "squad": { pos: "名詞", meaning: "いつもの仲間・グループ" },
+      "chill": { pos: "形容詞/動詞", meaning: "落ち着いた・気楽な・リラックスする" },
+      "trippin": { pos: "動詞", meaning: "勘違いしてる・暴走してる" },
+      "salty": { pos: "形容詞", meaning: "イラついている・根に持っている" },
+      "dope": { pos: "形容詞", meaning: "カッコいい・最高・イケてる" },
+      "lame": { pos: "形容詞", meaning: "ダサい・つまらない" },
+      "comfy": { pos: "形容詞", meaning: "快適な・居心地の良い" },
+      "bussin": { pos: "形容詞", meaning: "めちゃくちゃ美味しい・最高" },
+      "sus": { pos: "形容詞", meaning: "怪しい・胡散臭い" },
+      "procure": { pos: "動詞", meaning: "調達する・手に入れる" },
+      "redundancies": { pos: "名詞", meaning: "重複・余剰" },
+      "requisitions": { pos: "名詞", meaning: "正式な購入申請書・請求" },
+      "vetted": { pos: "形容詞", meaning: "入念に審査・調査された" },
+      "accommodate": { pos: "動詞", meaning: "〜に対応させる・便宜を図る・収容する" },
+      "complimentary": { pos: "形容詞", meaning: "無料の・敬意を表する" },
+      "itineraries": { pos: "名詞", meaning: "旅程・旅行計画表" },
+      "bolster": { pos: "動詞", meaning: "強化する・てこ入れする" },
+      "perishable": { pos: "形容詞", meaning: "腐りやすい・傷みやすい" },
+      "epistemic": { pos: "形容詞", meaning: "認識論的な・知識に関する" },
+      "predilections": { pos: "名詞", meaning: "強い好み・偏向・性向" },
+      "insularity": { pos: "名詞", meaning: "閉鎖性・偏狭さ" },
+      "corrosive": { pos: "形容詞", meaning: "腐食性の・むしばむような" },
+      "monocultures": { pos: "名詞", meaning: "単一栽培・画一的な文化" },
+      "riparian": { pos: "形容詞", meaning: "川岸の・水辺の" },
+      "decry": { pos: "動詞", meaning: "公然と非難する・けなす" },
+      "volatility": { pos: "名詞", meaning: "変動の激しさ・不安定さ" },
+      "impede": { pos: "動詞", meaning: "妨げる・阻害する" },
+      "debunked": { pos: "動詞(過去)", meaning: "（誤った通説の）嘘を暴いた・論破した" },
+      "arbitrate": { pos: "動詞", meaning: "調停する・仲裁する" },
+      "neuroplasticity": { pos: "名詞", meaning: "神経可塑性" }
     };
 
+    const DYNAMIC_DICT_CACHE = {};
+
+    // 9つのサンプル長文（スラング3・TOEIC 900 3・英検1級 3、各約1000語・意味のみ語彙20個）
     const SAMPLE_PASSAGES = [
       // ==================== 1. スラング #1 (超フランク話し言葉・約1000語) ====================
       {
         id: 'sample-slang-1',
         mode: 'slang',
         createdAt: Date.now() - 1000 * 60 * 60 * 1,
-        titleEn: 'Bro, Mute Your Group Chat Before You Totally Lose Your Chill',
+        titleEn: "Bruh, Muting That Chaotic Group Chat Was Legit the Best Move Ever",
         paragraphs: [
           {
-            en: "Yo, real talk—muting your main group chat is legit the smartest self-care move you can make right now, and I'm not even joking. Last Friday night, my buddies started blowing up my phone at like midnight over some super petty drama that literally had zero receipts behind it. Within ten minutes, everybody was typing whole essays, throwing mad shade, and acting deadass pressed over some random rumor somebody saw on a sketchy burner account. At first, I had major FOMO and kept refreshing my screen while eating cold leftover pizza in bed, thinking if I logged off I'd miss the wildest plot twist ever. My thumb was hovering over the keyboard while I typed out like three different replies, then deleted all of 'em 'cause I knew jumping into that mess would totally wreck my night.",
-            ja: "なあマジな話、メインのグループチャットの通知をミュートにするのが今できる一番賢いセルフケアだわ、冗談抜きで。先週の金曜の夜、12時くらいにダチがまったく証拠もない超くだらない揉め事でスマホに通知を連打してきたんだよ。10分もしないうちに、みんな長文を打ちまくってめっちゃ嫌味を言い合い、誰かが怪しい裏垢で見かけた適当な噂話にガチギレしてた。最初は流行に乗り遅れる気がして、ベッドで冷めた残り物のピザ食いながら画面を更新し続けてたんだけどさ、ログアウトしたら史上最高にヤバいどんでん返しを見逃すと思ってたから。親指をキーボードの上に構えて3通りくらい返信打ったけど、この騒動に首突っ込んだら夜が台無しになるって分かって全部消したわ。"
+            en: "Yo, straight-up, muting notifications on your main group chat is legit the biggest glow-up for your peace of mind right now. Last Friday night, my buddies started blowing up my phone at like midnight over some super petty drama that deadass had zero receipts. Folks were typing whole essays, throwing shade left and right, and acting hella pressed over a rumor someone saw on a burner account. At first, I felt major FOMO and kept refreshing my screen while eating cold leftover pizza on my couch.",
+            ja: "なあマジで、メインのグループチャットの通知をミュートにするのは、今の心の平穏にとってガチで一番のプラス変化だよ。先週の金曜の夜、ダチたちが夜中の12時ごろに、証拠（レシート／スクショ）がガチでゼロの超くだらない揉め事でスマホに通知を連打してきたんだ。みんな長文のエッセイを打ちまくり、あちこちで嫌味を言い合い、誰かが裏垢で見かけた噂話にメチャクチャ熱くなってた。最初は流行や話題に乗り遅れる恐怖（FOMO）を感じて、ソファで冷めた残り物のピザを食べながら画面を更新し続けてたんだよね。"
           },
           {
-            en: "Halfway through all that chaos, though, I stepped back and realized the whole beef was pure cap. Nobody in that chat actually wanted to squash the drama, say sorry, or hear both sides; they just wanted clout, funny screenshots, and instant hype from the rest of the squad. Every time somebody tried to drop a chill, sensible take to calm things down, it got buried right away under goofy memes and passive-aggressive voice notes that dragged on for like three minutes straight. Watching grown folks spiral over a vague Insta story with zero context felt straight-up exhausting, kinda like staring at a trainwreck you can't look away from.",
-            ja: "でもそのカオスの途中で一歩引いてみたら、その揉め事全体が完全なデマだって気づいたんだよ。チャットにいた誰も本気で仲直りしたいわけでも、謝りたいわけでも、双方の言い分を聞きたいわけでもなくて、ただ仲間内から注目とウケるスクショと即座の持ち上げが欲しかっただけなんだよね。誰かが場を落ち着かせようと冷静でまともな意見を言おうとしても、おバカなミームや3分もダラダラ続く遠回しに攻撃的なボイスメモに一瞬で埋もれちゃう始末。文脈ゼロの曖昧なインスタのストーリーひとつでいい大人が取り乱してるのを見るのはマジで疲れるだけだし、目を逸らせない列車事故を見つめてるみたいな気分だったわ。"
+            en: "Then I stopped and realized the whole argument was straight cap. Nobody actually wanted to squash the beef or fix anything; they just wanted clout, attention, and validation from the rest of the squad. So instead of feeding the trolls or picking sides, I dropped a single thumbs-up emoji, turned on Do Not Disturb, and went straight to sleep. The next morning, everybody had totally moved on and was dropping memes like nothing ever went down. Protect your peace, fam—not every messy thread deserves your battery or your brain cells.",
+            ja: "でも途中で立ち止まって、その口論全体が完全なデマだって気づいたんだ。誰も本気で揉め事を終わらせたり何かを直したりしたかったわけじゃなくて、ただ残りの仲間たちからの影響力や注目や承認が欲しかっただけなんだよね。だから荒らしにエサを与えたりどっちかに付いたりする代わりに、親指を立てた絵文字を1個だけ送っておやすみモードをオンにし、そのまま寝ることにした。翌朝にはみんな完全に切り替えていて、何事も起きなかったかのようにミームを送り合ってたよ。自分の心の平穏を守ろうぜ、仲間たち——カオスなスレッド全部にスマホのバッテリーも自分の脳細胞も使う価値なんてないんだから。"
           },
           {
-            en: "What makes group chats so toxic nowadays is how fake-urgent everything feels. 'Cause those little typing dots pop up live and read receipts snitch on the exact second you peek at your phone, folks treat every tiny misunderstanding like some massive emergency. You're basically expected to pick a side in thirty seconds flat, back up your bestie's wild story, and hype up their anger even when they're clearly trippin'. If you go quiet for half an hour 'cause you're literally taking a shower, driving, or grinding at work, somebody's gonna drop a salty question mark just to guilt-trip you for not being glued to your screen.",
-            ja: "最近のグループチャットがこんなに有害なのは、何もかもが「今すぐ対応しなきゃ」って偽の緊急感を出してくるせいだ。入力中の点々がリアルタイムで出るし、既読機能が見た正確な秒数までチクるから、みんなちょっとした誤解を全部大事件みたいに扱っちゃうんだよ。30秒以内にどっちかの味方について、親友の大げさな話に乗って、明らかに相手が勘違いして暴走してるときでさえ怒りを煽ることが求められるんだ。シャワー浴びてたり、運転してたり、仕事頑張ったりしてて30分黙ってるだけで、誰かが必ずイラついた「？」を送ってきて、画面に張り付いてないことに罪悪感を抱かせようとするしさ。"
+            en: "What cracks me up is how fast a chill Friday night turns into a full-blown soap opera when somebody catches feelings over a cryptic text. One homie misread a joke, another snitched on who said what, and suddenly everybody's acting like we're in a high-stakes thriller. Look, I love my squad IRL, and we always got each other's backs when life actually gets heavy, but we don't gotta turn every minor hiccup into a five-hour courtroom drama.",
+            ja: "笑っちゃうのは、誰かが意味深なメッセージに感情的になったとき、気楽だった金曜の夜が一瞬で昼ドラみたいな騒動に変わることだよね。あるダチが冗談を読み間違え、別のヤツが誰が何を言ったかチクり、突然みんなが緊迫感あふれるサスペンス映画の中にいるみたいに振る舞い始めるんだ。まあ、リアル（IRL）での仲間は大好きだし、人生が本当にキツいときはいつでもお互いを助け合うけど、ちょっとしたつまづきを5時間の法廷ドラマにする必要はないんだよな。"
           },
           {
-            en: "I used to fall for that trap every single week, wrecking my sleep schedule and draining my social battery just to keep the peace between people who barely show up when you actually need help IRL. Looking back, it's wild how much energy I wasted playing referee for arguments everybody forgot two days later. One Tuesday afternoon, I caught myself stressing out during a work call just 'cause two homies were subtly sub-tweeting each other over a birthday dinner seating chart. Bruh, that was my wake-up call that my boundaries were totally busted and my brain needed a hard reset.",
-            ja: "俺も以前は毎週のようにその罠にハマってて、現実で本当に助けが必要なときには滅多に顔を出さない連中の機嫌を取るためだけに、睡眠リズムを壊して社交バッテリーをすり減らしてた。振り返ってみると、2日後にはみんな忘れてるような口論の審判役でどれだけエネルギーを無駄にしたかヤバいよな。ある火曜の午後、ダチ2人が誕生日ディナーの席順について遠回しに当てこすり合ってるってだけの理由で、仕事中の通話中にストレス溜めてる自分に気づいたんだ。いやマジで、それが「自分の境界線が完全に壊れてて、脳みそを強制リセットする必要がある」っていう目覚まし時計になったね。"
+            en: "Honestly, half the stress people carry around comes from reacting to every single ping the second it pops up. You're in the middle of grinding on a project or trying to unwind, your phone buzzes, and boom—you're suddenly salty about something that doesn't even affect your real life. Once I started checking group chats on my own schedule instead of letting 'em hijack my mood, my stress levels dropped like crazy.",
+            ja: "正直、人が抱えてるストレスの半分は、通知がピコッと出た瞬間にいちいち反応することから来てると思う。作業を必死に頑張ってる最中やリラックスしようとしてる最中にスマホがブーブー鳴って、あっという間に自分の現実生活に何の影響もないことでイラついちゃうんだよね。自分の気分を乗っ取らせる代わりに、自分のペースでグループチャットを見るようにしたら、ストレス値がヤバいくらい下がったよ。"
           },
           {
-            en: "So that Friday night, instead of feeding the trolls or playing free therapist, I just dropped a single thumbs-up emoji, flipped my phone onto Do Not Disturb till noon, and crashed right out. For the first ten minutes lying in the dark, my brain kept itching to unlock the screen just to check if anybody was roasting me for dipping out early. I forced myself to toss the phone across the room onto my desk, took a deep breath, and actually got eight straight hours of solid sleep for the first time all month.",
-            ja: "だからあの金曜の夜、荒らしにエサをやったりタダのセラピスト役をやったりする代わりに、親指を立てた絵文字を1個だけ送って、昼までスマホをおやすみモードに切り替えて、そのまま爆睡したんだ。暗闇の中で横になって最初の10分間は、自分が早めに抜けたことで誰かにイジられてないか確認したくて、脳が画面のロックを解除したくてウズウズしてた。でも無理やりスマホを部屋の反対側の机に放り投げて、深呼吸して、その月で初めて8時間ぶっ通しでぐっすり眠れたんだよ。"
+            en: "Even my bestie admitted yesterday that they were trippin' over nothing last week and felt kinda cringe re-reading their own messages. We all have moments where we're tired, hungry, or overthinking, and typing fast at 1 A.M. almost never makes anything better. Taking a step back before you hit send is low-key a superpower that saves friendships from unnecessary wreckage.",
+            ja: "親友でさえ昨日、先週はくだらないことで勘違いして暴走してたし、自分のメッセージを読み返してちょっとイタいなって思ったって認めてたよ。誰だって疲れてたり、お腹が空いてたり、考えすぎたりする瞬間はあるし、深夜1時に急いで打った文章で物事が良くなることなんてほぼないんだ。送信ボタンを押す前に一歩引くのは、ひそかに超強力なスキルで、余計な破綻から友情を救ってくれるんだよな。"
           },
           {
-            en: "When I finally woke up feeling super fresh the next morning, whipped up some iced coffee, and casually opened the chat around lunchtime, guess what happened? Literally nada. Nobody was mad, the whole scandal had vanished into thin air, and the exact same folks who were threatening to block each other at midnight were now happily sending fire brunch spots and funny dog clips like nothing ever went down. Seeing how fast they moved on proved for sure that most online drama is totally made up.",
-            ja: "翌朝めちゃくちゃスッキリ目覚めて、アイスコーヒーをサッと作って、昼飯時くらいに何気なくチャットを開いたら、何が起きたと思う？文字通り「ゼロ」。誰も怒ってないし、あれほどの大騒動は煙のように消えてて、真夜中にブロックし合うって脅してたまさにその本人たちが、何事もなかったかのように楽しそうに最高なブランチのお店や面白い犬の動画を送り合ってたんだ。連中があまりにもあっさり切り替えてるのを見て、ネット上の揉め事のほとんどは完全に作り物だって確信したね。"
+            en: "These days, whenever a chat starts getting loud and petty, I just hit mute for eight hours, grab a snack, and go touch some grass. If there's an actual emergency or real plans to link up, somebody will call or text directly—simple as that. You don't owe strangers or group threads instant access to your headspace twenty-four-seven.",
+            ja: "最近はチャットが騒がしくてくだらなくなり始めたら、とりあえず8時間ミュートにして、軽食をつまんで外に出てリフレッシュ（芝生に触れる）することにしてる。本当に緊急事態だったり、合流するリアルな予定だったりしたら、誰かが直接電話やメッセージをしてくる——ただそれだけのことさ。24時間365日、自分の頭の中のスペースに即座にアクセスする権利を他人やグループスレッドに与える義務なんてないんだよね。"
           },
           {
-            en: "That weekend taught me a golden rule that's saved my sanity ever since: protect your peace, fam, 'cause not every messy thread deserves your energy or rent-free space in your head. You don't owe anybody twenty-four-seven access to your attention, and logging off when the vibes turn sour isn't being shady—it's just smart. Nowadays, whenever a notification storm starts popping off after dark, I just smirk, mute my alerts, and let 'em sort it out on their own.",
-            ja: "あの週末のおかげで、それ以来ずっと俺の正気を守ってくれてる黄金ルールを学んだ。「自分の心の平穏を守ろうぜ、カオスなスレッド全部にエネルギーを注いだり、頭の中をタダで占拠させたりする必要なんてないんだから」ってね。1日24時間いつでも自分の注意を他人に差し出す義務なんてないし、空気が悪くなったときにログアウトするのは冷たいヤツだからじゃなくて賢い選択なんだ。今では夜暗くなってから通知の嵐が始まると、ただニヤッとして通知をオフにし、勝手に解決させるようにしてるよ。"
+            en: "At the end of the day, keeping your circle healthy means setting clear boundaries without making a big scene about it. Stay chill, laugh off the goofy stuff, don't feed fake hype, and keep your energy for the people and things that actually matter. Trust me, hitting that mute button feels way better than winning a pointless argument.",
+            ja: "結局のところ、人間関係を健やかに保つってことは、大げさな騒ぎを起こさずに明確な境界線を引くことなんだ。落ち着いて、おバカなことは笑い飛ばし、偽りの盛り上がりには乗っからず、本当に大切な人や物事のためにエネルギーを残しておこう。信じてくれ、意味のない口論に勝つよりも、あのミュートボタンを押す方がずっと気分がいいから。"
           }
         ],
         vocab: [
-          { word: "yo / bruh", pos: "間投詞", meaning: "なあ・おい・マジかよ（呼びかけ・驚き）" },
+          { word: "bruh", pos: "間投詞", meaning: "マジかよ・おいおい（呆れや共感のスラング）" },
           { word: "legit", pos: "副詞/形容詞", meaning: "マジで・ガチで・本物の" },
-          { word: "buddies / homies", pos: "名詞(複数)", meaning: "ダチ・仲間・親友" },
-          { word: "mad", pos: "副詞/形容詞", meaning: "めっちゃ・超（強調表現）" },
-          { word: "deadass", pos: "副詞/形容詞", meaning: "ガチで・本気で・冗談抜きで" },
-          { word: "sketchy", pos: "形容詞", meaning: "怪しい・胡散臭い" },
-          { word: "wreck", pos: "動詞", meaning: "台無しにする・ぶち壊す" },
-          { word: "beef", pos: "名詞", meaning: "揉め事・対立・不満" },
-          { word: "pure cap", pos: "フレーズ", meaning: "完全な嘘・デマ" },
+          { word: "glow-up", pos: "名詞", meaning: "見違えるほどの変化・魅力アップ" },
+          { word: "buddies", pos: "名詞(複数)", meaning: "ダチ・仲間" },
+          { word: "petty", pos: "形容詞", meaning: "くだらない・心が狭い" },
+          { word: "drama", pos: "名詞", meaning: "揉め事・騒動" },
+          { word: "deadass", pos: "副詞/形容詞", meaning: "ガチで・本気で" },
+          { word: "receipts", pos: "名詞(複数)", meaning: "証拠・スクショなどの裏付け" },
+          { word: "throwing shade", pos: "イディオム", meaning: "さりげなく悪口・嫌味を言う" },
+          { word: "pressed", pos: "形容詞", meaning: "イライラしている・ムキになっている" },
+          { word: "FOMO", pos: "名詞", meaning: "取り残される恐怖・流行に乗り遅れる不安" },
+          { word: "cap", pos: "名詞", meaning: "嘘・デマ・大げさな話" },
+          { word: "squash the beef", pos: "イディオム", meaning: "揉め事を終わらせる・仲直りする" },
+          { word: "clout", pos: "名詞", meaning: "影響力・SNSでの注目や人気" },
           { word: "squad", pos: "名詞", meaning: "いつもの仲間・グループ" },
-          { word: "chill", pos: "形容詞/動詞", meaning: "落ち着いた・気楽な・リラックスする" },
-          { word: "straight-up", pos: "副詞/形容詞", meaning: "マジで・ストレートに・完全な" },
-          { word: "snitch", pos: "動詞", meaning: "チクる・密告する" },
-          { word: "trippin'", pos: "動詞(進行形)", meaning: "勘違いしてる・暴走してる・おかしくなってる" },
-          { word: "grinding", pos: "動名詞", meaning: "ガリガリ働く・必死に頑張る" },
+          { word: "trolls", pos: "名詞(複数)", meaning: "ネットの荒らし・煽り屋" },
+          { word: "snitched", pos: "動詞(過去)", meaning: "チクった・密告した" },
           { word: "salty", pos: "形容詞", meaning: "イラついている・根に持っている" },
-          { word: "IRL", pos: "略語", meaning: "現実世界で（In Real Life）" },
-          { word: "crashed out", pos: "句動詞(過去)", meaning: "爆睡した・バタンキューで寝た" },
-          { word: "nada", pos: "代名詞", meaning: "何もなし・ゼロ（スペイン語由来スラング）" },
-          { word: "popping off", pos: "句動詞", meaning: "大盛り上がりする・一気に噴き出す" }
+          { word: "trippin'", pos: "動詞(進行形)", meaning: "勘違いしてる・暴走してる・おかしくなってる" },
+          { word: "touch some grass", pos: "スラング表現", meaning: "ネットから離れて外に出よう・落ち着け" }
         ]
       },
-
-      // ==================== 2. TOEIC 900 #1 (約1000語) ====================
-      {
-        id: 'sample-toeic-1',
-        mode: 'toeic',
-        createdAt: Date.now() - 1000 * 60 * 60 * 2,
-        titleEn: 'Streamlining Enterprise Procurement Workflows Across Regional Offices',
-        paragraphs: [
-          {
-            en: "Following a comprehensive internal audit conducted throughout the third quarter, senior management has identified significant operational redundancies in how regional branches procure office equipment, IT hardware, and recurring software licenses. Currently, individual department supervisors submit separate purchase requests through disconnected spreadsheets and email chains, resulting in fragmented vendor contracts, inconsistent unit pricing, and missed opportunities for enterprise-wide volume discounts. To eliminate these administrative bottlenecks and strengthen fiscal oversight, the company will officially transition to a centralized digital procurement portal effective November 1.",
-            ja: "第3四半期を通じて実施された包括的な内部監査を受け、上級管理職は地域支社がオフィス機器、ITハードウェア、および継続的なソフトウェアライセンスを調達する方法に重大な業務上の重複があることを特定した。現在、各部門の監督者が別々の表計算ソフトやメールのやり取りを通じて個別に購入申請を提出しているため、ベンダー契約が細分化され、単価設定にばらつきが生じ、全社規模の大量購入割引の機会が失われている。こうした管理上の停滞要因を解消し財務監督を強化するため、当社は11月1日付で一元化されたデジタル調達ポータルへ正式に移行する。"
-          },
-          {
-            en: "During the audit, financial analysts discovered that twelve different regional offices had independently purchased identical cloud collaboration subscriptions from separate resellers at retail rates up to twenty-four percent higher than our negotiated corporate tier. Moreover, duplicate shipments of ergonomic office furniture and peripheral accessories were frequently delivered without proper inventory logging, leading to unallocated storage expenses and delayed vendor invoice reconciliations at the end of each fiscal quarter.",
-            ja: "監査の過程で、財務アナリストは12の異なる地域オフィスが別々の再販業者から同一のクラウド協業サブスクリプションを個別に購入しており、その小売価格が当社の交渉済み法人プランよりも最大24パーセントも割高であったことを発見した。さらに、人間工学に基づいたオフィス家具や周辺機器の重複配送が適切な在庫記録なしに頻繁に行われており、各会計四半期末における未配分の保管費用やベンダー請求書の照合遅延を引き起こしていた。"
-          },
-          {
-            en: "Under the revised corporate protocol, all requisitions exceeding five hundred dollars must be routed directly through the unified digital platform for automated budget verification prior to executive approval. Furthermore, the central purchasing division has negotiated preferred supplier agreements with three vetted national vendors, which is projected to reduce annual overhead by nearly eighteen percent while guaranteeing next-business-day delivery to all metropolitan branches. Purchase requests below the five-hundred-dollar threshold will still require immediate supervisor sign-off but will process automatically within twenty-four hours.",
-            ja: "改訂された全社規定の下では、500ドルを超えるすべての購入申請は、役員承認の前に自動予算確認を行うため統合デジタルプラットフォームを直接経由しなければならない。さらに、中央購買部門は審査済みの全国ベンダー3社と優先供給契約を締結しており、これにより全都市圏支社への翌営業日配送を保証しつつ、年間の管理諸経費が約18パーセント削減される見込みだ。500ドルの基準額未満の購入申請も直属の監督者の承認を引き続き必要とするが、24時間以内に自動処理される。"
-          },
-          {
-            en: "Another pivotal feature of the new portal is real-time departmental budget visibility. Previously, managers often remained unaware that they had exceeded their quarterly discretionary spending limits until accounting distributed reconciliation statements weeks after transactions had already settled. With the upgraded dashboard, remaining departmental allocations are recalculated instantaneously whenever an order is drafted, preventing accidental overspending and enabling proactive financial planning across every operational unit.",
-            ja: "新しいポータルのもう一つの重要な特徴は、部門別予算のリアルタイムな可視化である。以前は、取引がすでに決済された数週間後に経理部門が照合明細書を配布するまで、管理職が四半期の裁量支出上限を超過していることに気づかないケースが多々あった。アップグレードされたダッシュボードでは、注文が下書きされるたびに残りの部門予算枠が即座に再計算されるため、偶発的な予算超過を防ぎ、すべての事業部門において先を見越した財務計画が可能になる。"
-          },
-          {
-            en: "To ensure accountability and regulatory compliance, the system automatically generates an immutable digital audit trail recording every timestamp, approval signature, and vendor quotation attached to a transaction. External auditors and internal compliance officers will be able to retrieve complete procurement histories within seconds rather than manually sifting through archived paper binders. Any attempt to circumvent the centralized portal by expensing unauthorized equipment on personal corporate credit cards will result in delayed reimbursement and mandatory compliance review.",
-            ja: "説明責任と法令遵守を確実にするため、このシステムは取引に添付されたすべてのタイムスタンプ、承認署名、およびベンダー見積書を記録する改ざん不可能なデジタル監査証跡を自動生成する。外部監査人および社内コンプライアンス担当者は、保管された紙のバインダーを手作業で精査する代わりに、数秒以内に完全な調達履歴を検索できるようになる。未承認の機器を個人の法人クレジットカードで経費精算することで一元化ポータルを迂回しようとするいかなる試みも、払い戻しの遅延および必須のコンプライアンス審査の対象となる。"
-          },
-          {
-            en: "Mandatory interactive training webinars will be conducted throughout next week to familiarize administrative staff and department heads with the updated interface and ensure seamless adoption across all divisions. Detailed user manuals, step-by-step video tutorials, and comprehensive frequently asked questions have already been uploaded to the corporate intranet for advance review. Employees must complete the thirty-minute certification module prior to October 28 to retain active requisition privileges.",
-            ja: "更新された画面操作に管理スタッフおよび部門長が慣れ、全部門で円滑な導入を確実にするため、来週いっぱい必須の双方向研修ウェビナーが実施される。詳細な操作マニュアル、段階的な動画チュートリアル、および包括的なよくある質問集は、事前確認用にすでに社内イントラネットへアップロードされている。社員は有効な購入申請権限を維持するため、10月28日までに30分間の認定モジュールを完了しなければならない。"
-          },
-          {
-            en: "During the initial thirty-day rollout period, a dedicated cross-functional support team from IT and Procurement will host daily virtual office hours from 9:00 A.M. to 5:00 P.M. EST to resolve technical inquiries promptly. Regional coordinators are encouraged to submit feedback regarding vendor catalog availability so that seasonal adjustments can be incorporated before the first-quarter budget cycle begins. Senior leadership appreciates everyone's cooperation in making this modernization initiative an immediate operational success.",
-            ja: "導入開始から最初の30日間は、IT部門と購買部門からなる専任の部門横断サポートチームが、技術的な問い合わせに迅速に対応するため米国東部標準時の午前9時から午後5時まで毎日オンライン相談窓口を開設する。第1四半期の予算サイクルが始まる前に季節的な調整を組み込めるよう、地域の調整担当者はベンダーカタログの品揃えに関するフィードバックを提出することが推奨される。上級指導部は、この近代化施策を即座に業務上の成功へと導くための全員の協力に感謝する。"
-          }
-        ],
-        vocab: [
-          { word: "comprehensive", pos: "形容詞", meaning: "包括的な・総合的な" },
-          { word: "audit", pos: "名詞", meaning: "監査・検査" },
-          { word: "redundancies", pos: "名詞", meaning: "重複・余剰" },
-          { word: "procure", pos: "動詞", meaning: "調達する・手に入れる" },
-          { word: "fragmented", pos: "形容詞", meaning: "細分化された・断片的な" },
-          { word: "bottlenecks", pos: "名詞", meaning: "停滞要因・ボトルネック" },
-          { word: "fiscal", pos: "形容詞", meaning: "会計の・財政上の" },
-          { word: "peripheral", pos: "形容詞", meaning: "周辺の・付随的な" },
-          { word: "reconciliations", pos: "名詞", meaning: "（帳簿や請求書の）照合・一致確認" },
-          { word: "protocol", pos: "名詞", meaning: "規定・手順・議定書" },
-          { word: "requisitions", pos: "名詞", meaning: "正式な購入申請書・請求" },
-          { word: "vetted", pos: "形容詞", meaning: "入念に審査・調査された" },
-          { word: "overhead", pos: "名詞", meaning: "間接費・管理諸経費" },
-          { word: "threshold", pos: "名詞", meaning: "基準値・境界線" },
-          { word: "pivotal", pos: "形容詞", meaning: "極めて重要な・中枢となる" },
-          { word: "discretionary", pos: "形容詞", meaning: "裁量による・自由裁量の" },
-          { word: "allocations", pos: "名詞", meaning: "予算枠・配分" },
-          { word: "immutable", pos: "形容詞", meaning: "改ざん不可能な・不変の" },
-          { word: "circumvent", pos: "動詞", meaning: "迂回する・（規則などを）巧みに回避する" },
-          { word: "mandatory", pos: "形容詞", meaning: "義務的な・必須の" }
-        ]
-      },
-
-      // ==================== 3. 英検1級 #1 (約1000語) ====================
-      {
-        id: 'sample-eiken1-1',
-        mode: 'eiken1',
-        createdAt: Date.now() - 1000 * 60 * 60 * 3,
-        titleEn: 'The Epistemic Perils of Algorithmic Echo Chambers in Democratic Societies',
-        paragraphs: [
-          {
-            en: "Contemporary digital platforms are meticulously engineered to maximize user engagement, yet this commercial imperative often exacts a profound epistemic toll on democratic societies. By curating content tailored to reinforce preexisting ideological predilections, recommendation algorithms inadvertently insulate citizens from dissenting viewpoints and uncomfortable empirical counterevidence. Over time, such epistemic insularity erodes the shared factual baseline essential for constructive civic discourse, transforming routine policy disagreements into irreconcilable moral antagonisms.",
-            ja: "現代のデジタルプラットフォームはユーザーの関与を最大化するよう緻密に設計されているが、この商業的至上命題はしばしば民主主義社会に深刻な認識論的代償を強いている。既存のイデオロギー的嗜好を強化するよう調整されたコンテンツを選別することで、推薦アルゴリズムは市民を異論の視点や不都合な実証的反証から無意識のうちに隔離してしまう。時が経つにつれ、こうした認識上の閉鎖性は建設的な市民的議論に不可欠な共通の事実基盤を侵食し、日常的な政策上の意見の相違を和解不可能な道徳的敵対関係へと変貌させる。"
-          },
-          {
-            en: "Historically, mass media ecosystems—despite their own commercial biases and gatekeeping flaws—exposed broad segments of the populace to a common reservoir of verified reporting. Citizens of divergent political persuasions routinely encountered the same front-page headlines, forcing them to grapple with identical empirical premises even when interpreting their normative implications differently. In stark contrast, hyper-personalized algorithmic feeds fracture the public sphere into millions of bespoke informational silos, wherein each user inhabits a customized reality curated exclusively to flatter their prior convictions.",
-            ja: "歴史的に見れば、マスメディアの生態系はそれ自体に商業的偏見や情報選別上の欠陥を抱えていたものの、大衆の幅広い層を検証済み報道の共通の貯水池にさらしていた。異なる政治的信条を持つ市民も日常的に同じ一面トップの見出しを目にしていたため、その規範的な意味合いを異なる形で解釈する場合であっても、同一の実証的前提と向き合うことを余儀なくされていた。これとは対照的に、高度に個人化されたアルゴリズムのフィードは公共圏を数百万もの特注の情報サイロへと分断し、そこでは各ユーザーが自らの従来の信念に迎合するためだけに選別された個別仕様の現実に住まうことになる。"
-          },
-          {
-            en: "Compoundingly, outrage-inducing narratives consistently outperform nuanced analyses in attention-driven metrics, incentivizing content creators and partisan outlets to adopt increasingly hyperbolic rhetoric. Cognitive psychologists note that moral indignation triggers rapid emotional arousal, increasing the likelihood that users will share provocative claims impulsively before verifying their provenance. As moderate, empirically grounded voices are systematically marginalized by engagement-maximizing ranking models, public deliberation becomes skewed toward ideological extremes, leaving legislators with diminishing political incentive to pursue bipartisan compromise.",
-            ja: "さらに問題を複雑にしているのは、怒りを煽る語りが注目度重視の指標において繊細な分析を一貫して上回るため、コンテンツ制作者や党派的なメディアがますます誇張された修辞を採用するよう動機づけられる点である。認知心理学者が指摘するように、道徳的憤りは急速な感情的覚醒を引き起こし、ユーザーがその出所を検証する前に挑発的な主張を衝動的に共有する可能性を高める。穏健で実証に基づいた声がエンゲージメント最大化型のランキングモデルによって組織的に周縁化されるにつれ、公的な熟議はイデオロギーの両極へと偏り、立法府が超党派の妥協を追求する政治的インセンティブは減少していく。"
-          },
-          {
-            en: "This structural polarization poses an acute threat to the epistemic foundations of self-governance. Democracy presupposes not merely majority rule, but an informed electorate capable of evaluating competing policy proposals against observable reality and holding leaders accountable for tangible outcomes. When partisan affiliation supersedes empirical verification as the primary arbiter of truth, falsehoods become immunized against correction; factual debunking by independent journalists or scientific institutions is summarily dismissed as a coordinated conspiracy orchestrated by ideological adversaries.",
-            ja: "この構造的な二極化は、自治の認識論的基盤に対して深刻な脅威をもたらしている。民主主義が前提としているのは単なる多数決ではなく、観察可能な現実に照らして競合する政策提案を評価し、具体的な成果について指導者に説明責任を負わせることができる知識を備えた有権者である。党派的帰属意識が真実の主要な裁定者として実証的検証に取って代わると、虚偽は訂正に対して免疫を持つようになる。独立したジャーナリストや科学機関による事実に基づいた反証は、イデオロギー上の敵対者によって仕組まれた組織的陰謀として即座に退けられてしまうのである。"
-          },
-          {
-            en: "Proponents of minimal regulatory intervention contend that compelling alterations to platform architectures infringes upon free expression and paternalistically curtails individual autonomy. They argue that users retain ultimate agency over their digital consumption and that state-mandated algorithmic oversight risks establishing dangerous precedents for political censorship. While such libertarian cautions merit serious consideration, framing algorithmic amplification as mere passive speech conflates neutral transmission with active editorial curation.",
-            ja: "最小限の規制的介入を主張する論者は、プラットフォーム構造の変更を強制することが表現の自由を侵害し、温情主義的に個人の自律性を制限すると論じる。彼らは、ユーザーが自らのデジタル消費に対する最終的な主体性を保持しており、国家主導のアルゴリズム監視は政治的検閲の危険な前例を作る恐れがあると主張する。こうした自由至上主義的な警告は真剣な検討に値するものの、アルゴリズムによる拡散を単なる受動的な言論として位置づけることは、中立的な伝達と能動的な編集上の選別を混同している。"
-          },
-          {
-            en: "Indeed, proprietary recommendation engines do not simply reflect organic user preferences; they actively shape and radicalize them through continuous behavioral reinforcement loops. A user who casually watches a moderately skeptical video on public health or economic policy may subsequently be steered toward progressively conspiratorial material optimized to prolong screen time. Pretending that automated curation is value-neutral obscures the deliberate corporate design choices embedded within engagement metrics.",
-            ja: "実際、独自開発の推薦エンジンは自然なユーザーの好みを単に反映しているだけではなく、継続的な行動強化ループを通じてそれらを能動的に形成し、過激化させている。公衆衛生や経済政策に関するやや懐疑的な動画を何気なく視聴したユーザーは、その後、画面滞在時間を延ばすよう最適化された次第に陰謀論的なコンテンツへと誘導される可能性がある。自動化された選別が価値中立的であるかのように装うことは、エンゲージメント指標の内部に組み込まれた意図的な企業設計上の選択を覆い隠してしまう。"
-          },
-          {
-            en: "Mitigating these corrosive effects without resorting to heavy-handed censorship requires a multifaceted institutional response. Policymakers must mandate algorithmic transparency, granting independent researchers audited access to ranking parameters and systemic risk assessments. Simultaneously, platforms should introduce friction against viral misinformation and diversify recommendation feeds to reintroduce serendipitous exposure to credible, cross-cutting perspectives. Coupled with rigorous civic and media literacy education, such reforms can empower citizens to navigate complex information ecosystems with intellectual humility and critical rigor.",
-            ja: "強圧的な検閲に訴えることなくこれらの腐食的な影響を緩和するには、多面的な制度的対応が求められる。政策立案者はアルゴリズムの透明性を義務づけ、独立した研究者にランキング指標および体系的リスク評価への監査付きアクセス権を付与しなければならない。同時に、プラットフォーム側はバイラルな誤情報に対する摩擦を導入し、信頼できる横断的な視点との偶発的な出会いを再びもたらすよう推薦フィードを多様化すべきである。厳格な市民教育およびメディアリテラシー教育と組み合わせることで、こうした改革は市民が知的な謙虚さと批判的厳密さを持って複雑な情報生態系を歩めるよう力を与えることができる。"
-          }
-        ],
-        vocab: [
-          { word: "meticulously", pos: "副詞", meaning: "緻密に・細心の注意を払って" },
-          { word: "imperative", pos: "名詞", meaning: "至上命題・不可欠な義務" },
-          { word: "epistemic", pos: "形容詞", meaning: "認識論的な・知識に関する" },
-          { word: "predilections", pos: "名詞", meaning: "強い好み・偏向・性向" },
-          { word: "empirical", pos: "形容詞", meaning: "実証的な・経験に基づく" },
-          { word: "insularity", pos: "名詞", meaning: "閉鎖性・偏狭さ" },
-          { word: "irreconcilable", pos: "形容詞", meaning: "和解不可能な・相容れない" },
-          { word: "divergent", pos: "形容詞", meaning: "異なる・分岐する" },
-          { word: "bespoke", pos: "形容詞", meaning: "特注の・個別仕様の" },
-          { word: "hyperbolic", pos: "形容詞", meaning: "誇張された・大げさな" },
-          { word: "indignation", pos: "名詞", meaning: "憤り・義憤" },
-          { word: "provenance", pos: "名詞", meaning: "出所・起源・由来" },
-          { word: "marginalized", pos: "動詞(過去分詞)", meaning: "周縁化された・軽視された" },
-          { word: "bipartisan", pos: "形容詞", meaning: "超党派の・二党間の" },
-          { word: "arbiter", pos: "名詞", meaning: "裁定者・決定権を持つもの" },
-          { word: "summarily", pos: "副詞", meaning: "即座に・略式に" },
-          { word: "paternalistically", pos: "副詞", meaning: "温情主義的に・過干渉に" },
-          { word: "conflates", pos: "動詞", meaning: "混同する・融合させる" },
-          { word: "corrosive", pos: "形容詞", meaning: "腐食性の・むしばむような" },
-          { word: "serendipitous", pos: "形容詞", meaning: "偶発的な・思いがけない幸運な" }
-        ]
-      },
-
-      // ==================== 4. スラング #2 (超フランク話し言葉・約1000語) ====================
       {
         id: 'sample-slang-2',
         mode: 'slang',
         createdAt: Date.now() - 1000 * 60 * 60 * 4,
-        titleEn: 'Not Gonna Lie, That Viral TikTok Coffee Spot Was Straight-Up Mid',
+        titleEn: "Not Gonna Lie, That Viral TikTok Coffee Spot Was Straight-Up Mid",
         paragraphs: [
           {
             en: "Okay, hear me out before y'all come for me in the comments—I finally hit up that super aesthetic downtown cafe everybody on TikTok has been hyping up for like six months straight, and not gonna lie, the whole vibe was totally mid. From the outside, the minimalist concrete setup looked crazy good, and influencers were lined up halfway down the block just to snap moody pics for their feeds. Naturally, after watching a hundred glowing clips swearing it was life-changing, I fully expected their signature matcha latte to be straight bussin'.",
@@ -616,133 +545,11 @@
           { word: "hits different", pos: "イディオム", meaning: "格別に刺さる・いつもと違って最高" }
         ]
       },
-
-      // ==================== 5. TOEIC 900 #2 (約1000語) ====================
-      {
-        id: 'sample-toeic-2',
-        mode: 'toeic',
-        createdAt: Date.now() - 1000 * 60 * 60 * 5,
-        titleEn: 'Notice of Temporary Rail Suspension and Complimentary Shuttle Alternatives',
-        paragraphs: [
-          {
-            en: "Commuters and regional travelers utilizing the Harborview Express Line are hereby advised that all rail service between Central Terminal and Westgate Station will be temporarily suspended throughout the upcoming weekend to accommodate essential signal modernization and track reinforcement upgrades. Engineering and maintenance crews will operate continuously from Friday at 11:30 P.M. until Monday at 4:30 A.M. so that regular weekday commuter transit schedules remain completely unaffected by construction activities.",
-            ja: "ハーバービュー急行線をご利用の通勤客および地域旅行者の皆様にお知らせいたします。不可欠な信号近代化および線路補強改修工事を実施するため、今週末にかけてセントラル・ターミナルとウェストゲート駅間の全鉄道運行が一時休止されます。平日の通常通勤ダイヤが工事作業の影響を一切受けないよう、技術班および保守作業班は金曜日の午後11時30分から月曜日の午前4時30分まで連続して作業を行います。"
-          },
-          {
-            en: "This infrastructure initiative represents the final phase of our three-year transit reliability program aimed at reducing peak-hour delays and enhancing automated collision-avoidance capabilities across the metropolitan rail corridor. During the fifty-three-hour closure window, technicians will replace aging relay switches, install fiber-optic telemetry cables, and conduct comprehensive safety stress tests along twelve miles of elevated trackway before passenger service resumes Monday morning.",
-            ja: "このインフラ整備事業は、ラッシュ時の遅延削減および都市圏鉄道回廊全体における自動衝突回避機能の強化を目的とした3ヶ年輸送信頼性向上プログラムの最終段階に位置づけられるものです。53時間の運休期間中、技術者は老朽化した継電器スイッチを交換し、光ファイバー遠隔測定ケーブルを敷設した上で、月曜朝の旅客運行再開前に12マイルにわたる高架軌道で包括的な安全負荷試験を実施いたします。"
-          },
-          {
-            en: "Throughout this maintenance window, complimentary express and local shuttle buses will depart every twelve minutes from the north plaza of each affected station, stopping at all intermediate platforms along the suspended corridor. Passengers should anticipate an additional twenty-five to thirty-five minutes of overall travel time depending on urban traffic conditions and plan their weekend itineraries accordingly, particularly when connecting to regional airport departures or intercity rail terminals.",
-            ja: "この保守作業期間中、対象となる各駅の北側広場から12分間隔で無料の急行および各駅停車シャトルバスが発車し、運休区間内のすべての途中駅に停車いたします。乗客の皆様は都市部の道路交通状況に応じて全体の移動時間が通常より約25分から35分長くかかることを想定し、特に地方空港発の便や都市間鉄道ターミナルへ乗り継ぐ際はそれに応じて週末の旅程をご計画ください。"
-          },
-          {
-            en: "Valid monthly rail passes, multi-ride commuter vouchers, and contactless transit cards will be honored aboard all replacement shuttle vehicles without supplementary fares or transfer surcharges. Travelers who normally purchase single-ride paper tickets at station kiosks may board the replacement buses free of charge during the suspension period, provided they present a valid transfer slip or mobile app itinerary upon request by transit personnel.",
-            ja: "有効な定期券、回数通勤バウチャー、および非接触型交通系ICカードは、追加料金や乗り継ぎ割増料金なしで全代行シャトルバス車両にてそのままご利用いただけます。通常駅の券売機で片道紙切符を購入される旅行者の方も、鉄道係員の求めに応じて有効な乗り継ぎ券またはモバイルアプリの旅程表をご提示いただければ、運休期間中は無料で代行バスにご乗車いただけます。"
-          },
-          {
-            en: "Please note that full-sized bicycles, electric scooters, and oversized freight luggage cannot be accommodated aboard replacement shuttle buses due to strict aisle clearance regulations and limited undercarriage storage capacity. However, compact foldable strollers, standard carry-on suitcases, and certified mobility assistance devices are fully permitted. All replacement buses are equipped with hydraulic wheelchair lifts and designated priority seating near the front entrance.",
-            ja: "通路の有効幅に関する厳格な安全規定および床下収納スペースの制限により、大型自転車、電動キックボード、および特大の貨物手荷物は代行シャトルバスに持ち込めませんのでご了承ください。ただし、コンパクトな折りたたみ式ベビーカー、標準的な機内持ち込みサイズのスーツケース、および認定された移動補助器具はすべて持ち込み可能です。すべての代行バスには油圧式車椅子リフトおよび前方入り口付近の専用優先席が装備されています。"
-          },
-          {
-            en: "Uniformed transit ambassadors wearing high-visibility neon vests will be stationed at every temporary boarding zone, pedestrian crosswalk, and station concourse to assist travelers with wayfinding directions, real-time departure estimates, and accessibility accommodations. In addition, municipal traffic enforcement officers will be deployed at major intersections along Harborview Boulevard to prioritize bus lane flow and minimize congestion delays.",
-            ja: "視認性の高い蛍光ベストを着用した制服姿の案内係が、すべての臨時乗り場、横断歩道、および駅コンコースに配置され、道案内、リアルタイムの発車予測、およびバリアフリー対応が必要な旅行者をサポートいたします。さらに、バス専用レーンの流れを優先し渋滞による遅延を最小限に抑えるため、ハーバービュー大通り沿いの主要交差点には市の交通整理官が配置されます。"
-          },
-          {
-            en: "Updated shuttle timetables, live GPS bus-tracking maps, and detailed station boarding diagrams are accessible twenty-four hours a day via our official mobile application or on our website under the Service Advisories tab. Travelers requiring specialized assistance or group travel coordination may also contact our customer support center at 1-800-555-0194 between 6:00 A.M. and 11:00 P.M. daily. We sincerely appreciate your patience and cooperation as we work to deliver a safer, faster rail network.",
-            ja: "最新のシャトルバス時刻表、リアルタイムGPSバス位置追跡マップ、および詳細な駅乗り場案内図は、公式モバイルアプリまたは当社ウェブサイトの「運行情報」タブから24時間いつでもご確認いただけます。特別な介助や団体移動の調整を必要とされる旅行者の方は、毎日午前6時から午後11時までカスタマーサポートセンター（1-800-555-0194）へお電話いただくことも可能です。より安全で迅速な鉄道ネットワークの実現に向けた取り組みに、皆様のご理解とご協力を心よりお願い申し上げます。"
-          }
-        ],
-        vocab: [
-          { word: "commuters", pos: "名詞", meaning: "通勤客・通学者" },
-          { word: "hereby", pos: "副詞", meaning: "これにより・ここに（公式通知の定型表現）" },
-          { word: "accommodate", pos: "動詞", meaning: "〜に対応させる・便宜を図る・収容する" },
-          { word: "reinforcement", pos: "名詞", meaning: "補強・強化" },
-          { word: "corridor", pos: "名詞", meaning: "回廊・幹線交通路" },
-          { word: "elevated", pos: "形容詞", meaning: "高架の・高い位置にある" },
-          { word: "complimentary", pos: "形容詞", meaning: "無料の・敬意を表する" },
-          { word: "intermediate", pos: "形容詞", meaning: "途中の・中間の" },
-          { word: "anticipate", pos: "動詞", meaning: "予想する・見込む" },
-          { word: "itineraries", pos: "名詞", meaning: "旅程・旅行計画表" },
-          { word: "vouchers", pos: "名詞", meaning: "引換券・バウチャー" },
-          { word: "honored", pos: "動詞(受動態)", meaning: "（券やカードが）有効として受け入れられる" },
-          { word: "supplementary", pos: "形容詞", meaning: "追加の・補足の" },
-          { word: "surcharges", pos: "名詞", meaning: "割増料金・追加手数料" },
-          { word: "clearance", pos: "名詞", meaning: "（通路などの）空き間隔・通過許可" },
-          { word: "undercarriage", pos: "名詞", meaning: "（車両の）床下部分・下部構造" },
-          { word: "hydraulic", pos: "形容詞", meaning: "油圧式の・水圧の" },
-          { word: "designated", pos: "形容詞", meaning: "指定された・専用の" },
-          { word: "wayfinding", pos: "名詞", meaning: "道案内・経路誘導" },
-          { word: "congestion", pos: "名詞", meaning: "交通渋滞・混雑" }
-        ]
-      },
-
-      // ==================== 6. 英検1級 #2 (約1000語) ====================
-      {
-        id: 'sample-eiken1-2',
-        mode: 'eiken1',
-        createdAt: Date.now() - 1000 * 60 * 60 * 6,
-        titleEn: 'Rewilding Urban Landscapes and Cultivating Ecological Resilience',
-        paragraphs: [
-          {
-            en: "For decades, conventional urban planning prioritized sterile monocultures of manicured turfgrass and ornamental non-native flora, inadvertently creating vast ecological deserts within densely populated metropolises. Maintaining these artificial landscapes demanded copious irrigation, synthetic fertilizers, and petroleum-powered mowing, all while offering negligible sustenance or shelter to local wildlife. Recently, however, municipal ecologists and progressive landscape architects have championed urban rewilding—a transformative paradigm shift that reintroduces indigenous plant communities, restores fragmented riparian corridors, and permits spontaneous ecological succession within designated civic spaces.",
-            ja: "何十年もの間、従来の都市計画は手入れされた芝生や観賞用の外来植物からなる無菌的な単一栽培を優先し、人口密集都市の内部に無意識のうちに広大な生態学的砂漠を生み出してきた。こうした人工的な景観を維持するには大量の灌漑、化学肥料、石油燃料による芝刈りが必要であった一方で、地域の野生生物にはほとんど栄養も隠れ家ももたらさなかった。しかし近年、都市生態学者や進歩的なランドスケープ建築家たちは「都市の再野生化（アーバン・リワイルディング）」を提唱している。これは在来植物群落を再導入し、分断された水辺の回廊を修復し、指定された公共空間内で自発的な生態遷移を許容する変革的なパラダイムシフトである。"
-          },
-          {
-            en: "At its core, urban rewilding challenges the deeply ingrained Victorian aesthetic ideal that equates civic order with rigid botanical subjugation. Historically, immaculate lawns and symmetrical hedges functioned as visual markers of human dominion over unruly nature, signaling affluence and municipal diligence. Yet as anthropogenic climate disruption accelerates biodiversity loss at an unprecedented rate, treating cities as hermetically sealed zones exempt from ecological responsibility has become both scientifically untenable and fiscally imprudent.",
-            ja: "その核心において、都市の再野生化は、市民的秩序を厳格な植物の征服と同一視する深く根付いたヴィクトリア朝的な美的理想に異議を唱えるものである。歴史的に、完璧に刈り込まれた芝生や左右対称の生け垣は、御しがたい自然に対する人間の支配を視覚的に示す指標として機能し、富裕さや自治体の勤勉さを象徴していた。しかし、人為的な気候変動が前例のない速度で生物多様性の喪失を加速させる中、都市を生態学的責任から免除された密閉空間として扱うことは、科学的にも維持不可能であり財政的にも賢明ではなくなっている。"
-          },
-          {
-            en: "Empirical studies consistently indicate that biodiverse urban microhabitats substantially mitigate the summer heat-island effect through enhanced evapotranspiration, dramatically improve stormwater retention during extreme precipitation events, and bolster pollinator populations severely depleted by suburban sprawl. Deep-rooted native perennials and prairie grasses sequester atmospheric carbon far more effectively than shallow-rooted sod while filtering heavy metals, microplastics, and agricultural nitrates from urban runoff before they contaminate municipal waterways.",
-            ja: "実証研究は一貫して、生物多様性に富んだ都市の微小生息地が蒸発散の促進を通じて夏のヒートアイランド現象を大幅に緩和し、極端な降雨時の雨水保水力を劇的に高め、郊外のスプロール現象によって激減した花粉媒介者の個体群を回復させることを示している。深く根を張る在来の多年生植物や草原の草本類は、浅い根の芝生よりもはるかに効率的に大気中の炭素を隔離すると同時に、都市の流出水が公共の水路を汚染する前に重金属、マイクロプラスチック、農業用硝酸塩をろ過する。"
-          },
-          {
-            en: "Furthermore, transforming underutilized post-industrial lots, highway medians, and municipal park margins into interconnected habitat stepping-stones enables avian, insect, and small mammalian species to migrate safely across otherwise impenetrable concrete matrices. Rather than attempting to recreate pristine pre-colonial wilderness—an impossible standard in dynamic human settlements—urban rewilding fosters novel ecosystems adapted to contemporary metropolitan conditions, allowing evolutionary processes and natural selection to unfold alongside human infrastructure.",
-            ja: "さらに、十分に活用されていない脱工業化後の空き地、高速道路の中央分離帯、市営公園の縁辺部を相互に接続された生息地の飛び石へと変貌させることで、鳥類、昆虫、小型哺乳類がそうでなければ通過不可能なコンクリートの網目を安全に移動できるようになる。ダイナミックな人間の居住地においては不可能な基準である手つかずの植民地化以前の原生自然を再現しようとするのではなく、都市の再野生化は現代の大都市環境に適合した新たな生態系を育み、人間のインフラと並んで進化の過程や自然淘汰が展開することを可能にする。"
-          },
-          {
-            en: "Nevertheless, transitioning away from conventional landscaping frequently encounters cultural resistance from residents accustomed to neat, predictable greenery. Skeptics occasionally decry untamed vegetation as unsightly, neglected, or conducive to allergenic pollen, ticks, and urban rodents. Critics also point out that poorly planned greening initiatives can inadvertently trigger eco-gentrification, driving up surrounding property values and displacing lower-income tenants who lack political leverage over municipal zoning decisions.",
-            ja: "それにもかかわらず、従来の造園手法からの転換は、整然として予測可能な緑地に慣れ親しんだ住民からの文化的抵抗にしばしば直面する。懐疑派は時として手つかずの植生を見苦しい、放置されている、あるいはアレルギー性花粉、マダニ、都市部のネズミを招くと非難する。また批判派は、計画性の乏しい緑化施策が意図せず環境ジェントリフィケーションを引き起こし、周辺の不動産価値を押し上げて、自治体のゾーニング決定に対する政治的影響力を持たない低所得の賃借人を立ち退きに追い込む可能性も指摘している。"
-          },
-          {
-            en: "Addressing these legitimate concerns requires pairing ecological science with thoughtful design cues and equitable governance. Landscape architects have demonstrated that framing wildflower meadows with cleanly mown borders, elevated wooden boardwalks, and informative signage signals intentional stewardship rather than municipal abandonment. Simultaneously, prioritizing rewilding investments in historically underserved, tree-deprived neighborhoods—backed by community land trusts and anti-displacement protections—ensures that environmental benefits are shared broadly rather than monopolized by affluent enclaves.",
-            ja: "こうした正当な懸念に対処するには、生態学の科学と思慮深いデザインの工夫、そして公平なガバナンスを組み合わせることが求められる。ランドスケープ建築家たちは、野花の草原をきれいに刈り込まれた縁取り、高架式の木製遊歩道、そして解説標識で囲むことで、自治体の管理放棄ではなく意図的な環境管理であることを明確に示せることを実証している。同時に、コミュニティ土地信託や立ち退き防止策に裏打ちされた形で、歴史的に公共サービスが不足し樹木の少ない地域に再野生化投資を優先的に配分することで、環境の恩恵が裕福な飛び地によって独占されるのではなく広く共有されるようになる。"
-          },
-          {
-            en: "Ultimately, reintegrating wild nature into the fabric of everyday urban life yields profound psychological and physiological dividends for city dwellers, reducing cortisol levels, restoring attentional capacity, and countering the alienation characteristic of hyper-digitized modernity. By relinquishing total control over every blade of grass, municipalities can cultivate resilient, self-sustaining living infrastructure capable of buffering urban populations against accelerating climate volatility.",
-            ja: "最終的に、野生の自然を日常の都市生活の構造に再び組み込むことは、都市住民に深い心理的・生理的恩恵をもたらし、コルチゾール値を下げ、注意力を回復させ、高度にデジタル化された現代特有の疎外感を和らげる。草の葉一枚に至るまでの完全な支配を手放すことで、自治体は加速する気候変動の激しさから都市人口を守る緩衝材となり得る、回復力に富んだ自立的な生きたインフラを育成することができるのである。"
-          }
-        ],
-        vocab: [
-          { word: "sterile", pos: "形容詞", meaning: "無菌の・不毛の・生気のない" },
-          { word: "monocultures", pos: "名詞", meaning: "単一栽培・画一的な文化" },
-          { word: "manicured", pos: "形容詞", meaning: "手入れの行き届いた・きれいに刈り込まれた" },
-          { word: "copious", pos: "形容詞", meaning: "大量の・豊富な" },
-          { word: "indigenous", pos: "形容詞", meaning: "在来の・固有の・土着の" },
-          { word: "riparian", pos: "形容詞", meaning: "川岸の・水辺の" },
-          { word: "subjugation", pos: "名詞", meaning: "征服・服従させること" },
-          { word: "anthropogenic", pos: "形容詞", meaning: "人為的な・人間活動に起因する" },
-          { word: "hermetically", pos: "副詞", meaning: "密閉して・気密に" },
-          { word: "untenable", pos: "形容詞", meaning: "維持できない・擁護できない" },
-          { word: "mitigate", pos: "動詞", meaning: "緩和する・軽減する" },
-          { word: "precipitation", pos: "名詞", meaning: "降水・降雨（量）" },
-          { word: "sequester", pos: "動詞", meaning: "隔離する・（炭素などを）固定する" },
-          { word: "impenetrable", pos: "形容詞", meaning: "通り抜けられない・難解な" },
-          { word: "pristine", pos: "形容詞", meaning: "手つかずの・元のままの" },
-          { word: "decry", pos: "動詞", meaning: "公然と非難する・けなす" },
-          { word: "conducive", pos: "形容詞", meaning: "〜を招く・〜に役立つ" },
-          { word: "stewardship", pos: "名詞", meaning: "責任ある管理・環境保全活動" },
-          { word: "enclaves", pos: "名詞", meaning: "飛び地・特定の集団が住む地区" },
-          { word: "volatility", pos: "名詞", meaning: "変動の激しさ・不安定さ" }
-        ]
-      },
-
-      // ==================== 7. スラング #3 (超フランク話し言葉・約1000語) ====================
       {
         id: 'sample-slang-3',
         mode: 'slang',
         createdAt: Date.now() - 1000 * 60 * 60 * 7,
-        titleEn: 'Getting Ghosted After a Total 10/10 Hangout Is Honestly Wild',
+        titleEn: "Getting Ghosted After a Total 10/10 Hangout Is Honestly Wild",
         paragraphs: [
           {
             en: "Dating right now is genuinely wild, and nobody on earth can tell me otherwise. Two weeks back, I met this person at a mutual homie's rooftop birthday hangout, and we instantly vibed like we'd been besties since grade school. We spent three whole hours leaning on the railing talking about underground indie bands, roasting terrible reality dating shows, and cracking up nonstop over cheap street tacos. When we finally split up by the subway entrance, they texted me before I even hit the turnstile saying they had the best night ever and wanted to link up again real soon.",
@@ -796,13 +603,127 @@
           { word: "keep doing you", pos: "フレーズ", meaning: "自分らしくやり続けろ・マイペースで行け" }
         ]
       },
-
-      // ==================== 8. TOEIC 900 #3 (約1000語) ====================
+      {
+        id: 'sample-toeic-1',
+        mode: 'toeic',
+        createdAt: Date.now() - 1000 * 60 * 60 * 2,
+        titleEn: "Streamlining Enterprise Procurement Workflows Across Regional Offices",
+        paragraphs: [
+          {
+            en: "Following a comprehensive internal audit conducted throughout the third quarter, senior management has identified significant operational redundancies in how regional branches procure office equipment, IT hardware, and recurring software licenses. Currently, individual department supervisors submit separate purchase requests through disconnected spreadsheets and email chains, resulting in fragmented vendor contracts, inconsistent unit pricing, and missed opportunities for enterprise-wide volume discounts. To eliminate these administrative bottlenecks and strengthen fiscal oversight, the company will officially transition to a centralized digital procurement portal effective November 1.",
+            ja: "第3四半期を通じて実施された包括的な内部監査を受け、上級管理職は地域支社がオフィス機器、ITハードウェア、および継続的なソフトウェアライセンスを調達する方法に重大な業務上の重複があることを特定した。現在、各部門の監督者が別々の表計算ソフトやメールのやり取りを通じて個別に購入申請を提出しているため、ベンダー契約が細分化され、単価設定にばらつきが生じ、全社規模の大量購入割引の機会が失われている。こうした管理上の停滞要因を解消し財務監督を強化するため、当社は11月1日付で一元化されたデジタル調達ポータルへ正式に移行する。"
+          },
+          {
+            en: "During the audit, financial analysts discovered that twelve different regional offices had independently purchased identical cloud collaboration subscriptions from separate resellers at retail rates up to twenty-four percent higher than our negotiated corporate tier. Moreover, duplicate shipments of ergonomic office furniture and peripheral accessories were frequently delivered without proper inventory logging, leading to unallocated storage expenses and delayed vendor invoice reconciliations at the end of each fiscal quarter.",
+            ja: "監査の過程で、財務アナリストは12の異なる地域オフィスが別々の再販業者から同一のクラウド協業サブスクリプションを個別に購入しており、その小売価格が当社の交渉済み法人プランよりも最大24パーセントも割高であったことを発見した。さらに、人間工学に基づいたオフィス家具や周辺機器の重複配送が適切な在庫記録なしに頻繁に行われており、各会計四半期末における未配分の保管費用やベンダー請求書の照合遅延を引き起こしていた。"
+          },
+          {
+            en: "Under the revised corporate protocol, all requisitions exceeding five hundred dollars must be routed directly through the unified digital platform for automated budget verification prior to executive approval. Furthermore, the central purchasing division has negotiated preferred supplier agreements with three vetted national vendors, which is projected to reduce annual overhead by nearly eighteen percent while guaranteeing next-business-day delivery to all metropolitan branches. Purchase requests below the five-hundred-dollar threshold will still require immediate supervisor sign-off but will process automatically within twenty-four hours.",
+            ja: "改訂された全社規定の下では、500ドルを超えるすべての購入申請は、役員承認の前に自動予算確認を行うため統合デジタルプラットフォームを直接経由しなければならない。さらに、中央購買部門は審査済みの全国ベンダー3社と優先供給契約を締結しており、これにより全都市圏支社への翌営業日配送を保証しつつ、年間の管理諸経費が約18パーセント削減される見込みだ。500ドルの基準額未満の購入申請も直属の監督者の承認を引き続き必要とするが、24時間以内に自動処理される。"
+          },
+          {
+            en: "Another pivotal feature of the new portal is real-time departmental budget visibility. Previously, managers often remained unaware that they had exceeded their quarterly discretionary spending limits until accounting distributed reconciliation statements weeks after transactions had already settled. With the upgraded dashboard, remaining departmental allocations are recalculated instantaneously whenever an order is drafted, preventing accidental overspending and enabling proactive financial planning across every operational unit.",
+            ja: "新しいポータルのもう一つの重要な特徴は、部門別予算のリアルタイムな可視化である。以前は、取引がすでに決済された数週間後に経理部門が照合明細書を配布するまで、管理職が四半期の裁量支出上限を超過していることに気づかないケースが多々あった。アップグレードされたダッシュボードでは、注文が下書きされるたびに残りの部門予算枠が即座に再計算されるため、偶発的な予算超過を防ぎ、すべての事業部門において先を見越した財務計画が可能になる。"
+          },
+          {
+            en: "To ensure accountability and regulatory compliance, the system automatically generates an immutable digital audit trail recording every timestamp, approval signature, and vendor quotation attached to a transaction. External auditors and internal compliance officers will be able to retrieve complete procurement histories within seconds rather than manually sifting through archived paper binders. Any attempt to circumvent the centralized portal by expensing unauthorized equipment on personal corporate credit cards will result in delayed reimbursement and mandatory compliance review.",
+            ja: "説明責任と法令遵守を確実にするため、このシステムは取引に添付されたすべてのタイムスタンプ、承認署名、およびベンダー見積書を記録する改ざん不可能なデジタル監査証跡を自動生成する。外部監査人および社内コンプライアンス担当者は、保管された紙のバインダーを手作業で精査する代わりに、数秒以内に完全な調達履歴を検索できるようになる。未承認の機器を個人の法人クレジットカードで経費精算することで一元化ポータルを迂回しようとするいかなる試みも、払い戻しの遅延および必須のコンプライアンス審査の対象となる。"
+          },
+          {
+            en: "Mandatory interactive training webinars will be conducted throughout next week to familiarize administrative staff and department heads with the updated interface and ensure seamless adoption across all divisions. Detailed user manuals, step-by-step video tutorials, and comprehensive frequently asked questions have already been uploaded to the corporate intranet for advance review. Employees must complete the thirty-minute certification module prior to October 28 to retain active requisition privileges.",
+            ja: "更新された画面操作に管理スタッフおよび部門長が慣れ、全部門で円滑な導入を確実にするため、来週いっぱい必須の双方向研修ウェビナーが実施される。詳細な操作マニュアル、段階的な動画チュートリアル、および包括的なよくある質問集は、事前確認用にすでに社内イントラネットへアップロードされている。社員は有効な購入申請権限を維持するため、10月28日までに30分間の認定モジュールを完了しなければならない。"
+          },
+          {
+            en: "During the initial thirty-day rollout period, a dedicated cross-functional support team from IT and Procurement will host daily virtual office hours from 9:00 A.M. to 5:00 P.M. EST to resolve technical inquiries promptly. Regional coordinators are encouraged to submit feedback regarding vendor catalog availability so that seasonal adjustments can be incorporated before the first-quarter budget cycle begins. Senior leadership appreciates everyone's cooperation in making this modernization initiative an immediate operational success.",
+            ja: "導入開始から最初の30日間は、IT部門と購買部門からなる専任の部門横断サポートチームが、技術的な問い合わせに迅速に対応するため米国東部標準時の午前9時から午後5時まで毎日オンライン相談窓口を開設する。第1四半期の予算サイクルが始まる前に季節的な調整を組み込めるよう、地域の調整担当者はベンダーカタログの品揃えに関するフィードバックを提出することが推奨される。上級指導部は、この近代化施策を即座に業務上の成功へと導くための全員の協力に感謝する。"
+          }
+        ],
+        vocab: [
+          { word: "comprehensive", pos: "形容詞", meaning: "包括的な・総合的な" },
+          { word: "audit", pos: "名詞", meaning: "監査・検査" },
+          { word: "redundancies", pos: "名詞", meaning: "重複・余剰" },
+          { word: "procure", pos: "動詞", meaning: "調達する・手に入れる" },
+          { word: "fragmented", pos: "形容詞", meaning: "細分化された・断片的な" },
+          { word: "bottlenecks", pos: "名詞", meaning: "停滞要因・ボトルネック" },
+          { word: "fiscal", pos: "形容詞", meaning: "会計の・財政上の" },
+          { word: "peripheral", pos: "形容詞", meaning: "周辺の・付随的な" },
+          { word: "reconciliations", pos: "名詞", meaning: "（帳簿や請求書の）照合・一致確認" },
+          { word: "protocol", pos: "名詞", meaning: "規定・手順・議定書" },
+          { word: "requisitions", pos: "名詞", meaning: "正式な購入申請書・請求" },
+          { word: "vetted", pos: "形容詞", meaning: "入念に審査・調査された" },
+          { word: "overhead", pos: "名詞", meaning: "間接費・管理諸経費" },
+          { word: "threshold", pos: "名詞", meaning: "基準値・境界線" },
+          { word: "pivotal", pos: "形容詞", meaning: "極めて重要な・中枢となる" },
+          { word: "discretionary", pos: "形容詞", meaning: "裁量による・自由裁量の" },
+          { word: "allocations", pos: "名詞", meaning: "予算枠・配分" },
+          { word: "immutable", pos: "形容詞", meaning: "改ざん不可能な・不変の" },
+          { word: "circumvent", pos: "動詞", meaning: "迂回する・（規則などを）巧みに回避する" },
+          { word: "mandatory", pos: "形容詞", meaning: "義務的な・必須の" }
+        ]
+      },
+      {
+        id: 'sample-toeic-2',
+        mode: 'toeic',
+        createdAt: Date.now() - 1000 * 60 * 60 * 5,
+        titleEn: "Notice of Temporary Rail Suspension and Complimentary Shuttle Alternatives",
+        paragraphs: [
+          {
+            en: "Commuters and regional travelers utilizing the Harborview Express Line are hereby advised that all rail service between Central Terminal and Westgate Station will be temporarily suspended throughout the upcoming weekend to accommodate essential signal modernization and track reinforcement upgrades. Engineering and maintenance crews will operate continuously from Friday at 11:30 P.M. until Monday at 4:30 A.M. so that regular weekday commuter transit schedules remain completely unaffected by construction activities.",
+            ja: "ハーバービュー急行線をご利用の通勤客および地域旅行者の皆様にお知らせいたします。不可欠な信号近代化および線路補強改修工事を実施するため、今週末にかけてセントラル・ターミナルとウェストゲート駅間の全鉄道運行が一時休止されます。平日の通常通勤ダイヤが工事作業の影響を一切受けないよう、技術班および保守作業班は金曜日の午後11時30分から月曜日の午前4時30分まで連続して作業を行います。"
+          },
+          {
+            en: "This infrastructure initiative represents the final phase of our three-year transit reliability program aimed at reducing peak-hour delays and enhancing automated collision-avoidance capabilities across the metropolitan rail corridor. During the fifty-three-hour closure window, technicians will replace aging relay switches, install fiber-optic telemetry cables, and conduct comprehensive safety stress tests along twelve miles of elevated trackway before passenger service resumes Monday morning.",
+            ja: "このインフラ整備事業は、ラッシュ時の遅延削減および都市圏鉄道回廊全体における自動衝突回避機能の強化を目的とした3ヶ年輸送信頼性向上プログラムの最終段階に位置づけられるものです。53時間の運休期間中、技術者は老朽化した継電器スイッチを交換し、光ファイバー遠隔測定ケーブルを敷設した上で、月曜朝の旅客運行再開前に12マイルにわたる高架軌道で包括的な安全負荷試験を実施いたします。"
+          },
+          {
+            en: "Throughout this maintenance window, complimentary express and local shuttle buses will depart every twelve minutes from the north plaza of each affected station, stopping at all intermediate platforms along the suspended corridor. Passengers should anticipate an additional twenty-five to thirty-five minutes of overall travel time depending on urban traffic conditions and plan their weekend itineraries accordingly, particularly when connecting to regional airport departures or intercity rail terminals.",
+            ja: "この保守作業期間中、対象となる各駅の北側広場から12分間隔で無料の急行および各駅停車シャトルバスが発車し、運休区間内のすべての途中駅に停車いたします。乗客の皆様は都市部の道路交通状況に応じて全体の移動時間が通常より約25分から35分長くかかることを想定し、特に地方空港発の便や都市間鉄道ターミナルへ乗り継ぐ際はそれに応じて週末の旅程をご計画ください。"
+          },
+          {
+            en: "Valid monthly rail passes, multi-ride commuter vouchers, and contactless transit cards will be honored aboard all replacement shuttle vehicles without supplementary fares or transfer surcharges. Travelers who normally purchase single-ride paper tickets at station kiosks may board the replacement buses free of charge during the suspension period, provided they present a valid transfer slip or mobile app itinerary upon request by transit personnel.",
+            ja: "有効な定期券、回数通勤バウチャー、および非接触型交通系ICカードは、追加料金や乗り継ぎ割増料金なしで全代行シャトルバス車両にてそのままご利用いただけます。通常駅の券売機で片道紙切符を購入される旅行者の方も、鉄道係員の求めに応じて有効な乗り継ぎ券またはモバイルアプリの旅程表をご提示いただければ、運休期間中は無料で代行バスにご乗車いただけます。"
+          },
+          {
+            en: "Please note that full-sized bicycles, electric scooters, and oversized freight luggage cannot be accommodated aboard replacement shuttle buses due to strict aisle clearance regulations and limited undercarriage storage capacity. However, compact foldable strollers, standard carry-on suitcases, and certified mobility assistance devices are fully permitted. All replacement buses are equipped with hydraulic wheelchair lifts and designated priority seating near the front entrance.",
+            ja: "通路の有効幅に関する厳格な安全規定および床下収納スペースの制限により、大型自転車、電動キックボード、および特大の貨物手荷物は代行シャトルバスに持ち込めませんのでご了承ください。ただし、コンパクトな折りたたみ式ベビーカー、標準的な機内持ち込みサイズのスーツケース、および認定された移動補助器具はすべて持ち込み可能です。すべての代行バスには油圧式車椅子リフトおよび前方入り口付近の専用優先席が装備されています。"
+          },
+          {
+            en: "Uniformed transit ambassadors wearing high-visibility neon vests will be stationed at every temporary boarding zone, pedestrian crosswalk, and station concourse to assist travelers with wayfinding directions, real-time departure estimates, and accessibility accommodations. In addition, municipal traffic enforcement officers will be deployed at major intersections along Harborview Boulevard to prioritize bus lane flow and minimize congestion delays.",
+            ja: "視認性の高い蛍光ベストを着用した制服姿の案内係が、すべての臨時乗り場、横断歩道、および駅コンコースに配置され、道案内、リアルタイムの発車予測、およびバリアフリー対応が必要な旅行者をサポートいたします。さらに、バス専用レーンの流れを優先し渋滞による遅延を最小限に抑えるため、ハーバービュー大通り沿いの主要交差点には市の交通整理官が配置されます。"
+          },
+          {
+            en: "Updated shuttle timetables, live GPS bus-tracking maps, and detailed station boarding diagrams are accessible twenty-four hours a day via our official mobile application or on our website under the Service Advisories tab. Travelers requiring specialized assistance or group travel coordination may also contact our customer support center at 1-800-555-0194 between 6:00 A.M. and 11:00 P.M. daily. We sincerely appreciate your patience and cooperation as we work to deliver a safer, faster rail network.",
+            ja: "最新のシャトルバス時刻表、リアルタイムGPSバス位置追跡マップ、および詳細な駅乗り場案内図は、公式モバイルアプリまたは当社ウェブサイトの「運行情報」タブから24時間いつでもご確認いただけます。特別な介助や団体移動の調整を必要とされる旅行者の方は、毎日午前6時から午後11時までカスタマーサポートセンター（1-800-555-0194）へお電話いただくことも可能です。より安全で迅速な鉄道ネットワークの実現に向けた取り組みに、皆様のご理解とご協力を心よりお願い申し上げます。"
+          }
+        ],
+        vocab: [
+          { word: "commuters", pos: "名詞", meaning: "通勤客・通学者" },
+          { word: "hereby", pos: "副詞", meaning: "これにより・ここに（公式通知の定型表現）" },
+          { word: "accommodate", pos: "動詞", meaning: "〜に対応させる・便宜を図る・収容する" },
+          { word: "reinforcement", pos: "名詞", meaning: "補強・強化" },
+          { word: "corridor", pos: "名詞", meaning: "回廊・幹線交通路" },
+          { word: "elevated", pos: "形容詞", meaning: "高架の・高い位置にある" },
+          { word: "complimentary", pos: "形容詞", meaning: "無料の・敬意を表する" },
+          { word: "intermediate", pos: "形容詞", meaning: "途中の・中間の" },
+          { word: "anticipate", pos: "動詞", meaning: "予想する・見込む" },
+          { word: "itineraries", pos: "名詞", meaning: "旅程・旅行計画表" },
+          { word: "vouchers", pos: "名詞", meaning: "引換券・バウチャー" },
+          { word: "honored", pos: "動詞(受動態)", meaning: "（券やカードが）有効として受け入れられる" },
+          { word: "supplementary", pos: "形容詞", meaning: "追加の・補足の" },
+          { word: "surcharges", pos: "名詞", meaning: "割増料金・追加手数料" },
+          { word: "clearance", pos: "名詞", meaning: "（通路などの）空き間隔・通過許可" },
+          { word: "undercarriage", pos: "名詞", meaning: "（車両の）床下部分・下部構造" },
+          { word: "hydraulic", pos: "形容詞", meaning: "油圧式の・水圧の" },
+          { word: "designated", pos: "形容詞", meaning: "指定された・専用の" },
+          { word: "wayfinding", pos: "名詞", meaning: "道案内・経路誘導" },
+          { word: "congestion", pos: "名詞", meaning: "交通渋滞・混雑" }
+        ]
+      },
       {
         id: 'sample-toeic-3',
         mode: 'toeic',
         createdAt: Date.now() - 1000 * 60 * 60 * 8,
-        titleEn: 'Strategic Alliance to Expand Temperature-Controlled Cold-Chain Logistics',
+        titleEn: "Strategic Alliance to Expand Temperature-Controlled Cold-Chain Logistics",
         paragraphs: [
           {
             en: "Vanguard Freight Solutions has officially announced a multi-year strategic alliance with Nordic Cold Storage to bolster temperature-controlled distribution networks across Northern Europe. As global clinical and consumer demand for fresh biologics, specialty pharmaceuticals, and perishable organic produce continues to accelerate, reliable end-to-end cold-chain infrastructure has become a decisive competitive differentiator for multinational suppliers navigating increasingly stringent regulatory standards.",
@@ -856,13 +777,127 @@
           { word: "safeguard", pos: "名詞", meaning: "安全装置・保護策" }
         ]
       },
-
-      // ==================== 9. 英検1級 #3 (約1000語) ====================
+      {
+        id: 'sample-eiken1-1',
+        mode: 'eiken1',
+        createdAt: Date.now() - 1000 * 60 * 60 * 3,
+        titleEn: "The Epistemic Perils of Algorithmic Echo Chambers in Democratic Societies",
+        paragraphs: [
+          {
+            en: "Contemporary digital platforms are meticulously engineered to maximize user engagement, yet this commercial imperative often exacts a profound epistemic toll on democratic societies. By curating content tailored to reinforce preexisting ideological predilections, recommendation algorithms inadvertently insulate citizens from dissenting viewpoints and uncomfortable empirical counterevidence. Over time, such epistemic insularity erodes the shared factual baseline essential for constructive civic discourse, transforming routine policy disagreements into irreconcilable moral antagonisms.",
+            ja: "現代のデジタルプラットフォームはユーザーの関与を最大化するよう緻密に設計されているが、この商業的至上命題はしばしば民主主義社会に深刻な認識論的代償を強いている。既存のイデオロギー的嗜好を強化するよう調整されたコンテンツを選別することで、推薦アルゴリズムは市民を異論の視点や不都合な実証的反証から無意識のうちに隔離してしまう。時が経つにつれ、こうした認識上の閉鎖性は建設的な市民的議論に不可欠な共通の事実基盤を侵食し、日常的な政策上の意見の相違を和解不可能な道徳的敵対関係へと変貌させる。"
+          },
+          {
+            en: "Historically, mass media ecosystems—despite their own commercial biases and gatekeeping flaws—exposed broad segments of the populace to a common reservoir of verified reporting. Citizens of divergent political persuasions routinely encountered the same front-page headlines, forcing them to grapple with identical empirical premises even when interpreting their normative implications differently. In stark contrast, hyper-personalized algorithmic feeds fracture the public sphere into millions of bespoke informational silos, wherein each user inhabits a customized reality curated exclusively to flatter their prior convictions.",
+            ja: "歴史的に見れば、マスメディアの生態系はそれ自体に商業的偏見や情報選別上の欠陥を抱えていたものの、大衆の幅広い層を検証済み報道の共通の貯水池にさらしていた。異なる政治的信条を持つ市民も日常的に同じ一面トップの見出しを目にしていたため、その規範的な意味合いを異なる形で解釈する場合であっても、同一の実証的前提と向き合うことを余儀なくされていた。これとは対照的に、高度に個人化されたアルゴリズムのフィードは公共圏を数百万もの特注の情報サイロへと分断し、そこでは各ユーザーが自らの従来の信念に迎合するためだけに選別された個別仕様の現実に住まうことになる。"
+          },
+          {
+            en: "Compoundingly, outrage-inducing narratives consistently outperform nuanced analyses in attention-driven metrics, incentivizing content creators and partisan outlets to adopt increasingly hyperbolic rhetoric. Cognitive psychologists note that moral indignation triggers rapid emotional arousal, increasing the likelihood that users will share provocative claims impulsively before verifying their provenance. As moderate, empirically grounded voices are systematically marginalized by engagement-maximizing ranking models, public deliberation becomes skewed toward ideological extremes, leaving legislators with diminishing political incentive to pursue bipartisan compromise.",
+            ja: "さらに問題を複雑にしているのは、怒りを煽る語りが注目度重視の指標において繊細な分析を一貫して上回るため、コンテンツ制作者や党派的なメディアがますます誇張された修辞を採用するよう動機づけられる点である。認知心理学者が指摘するように、道徳的憤りは急速な感情的覚醒を引き起こし、ユーザーがその出所を検証する前に挑発的な主張を衝動的に共有する可能性を高める。穏健で実証に基づいた声がエンゲージメント最大化型のランキングモデルによって組織的に周縁化されるにつれ、公的な熟議はイデオロギーの両極へと偏り、立法府が超党派の妥協を追求する政治的インセンティブは減少していく。"
+          },
+          {
+            en: "This structural polarization poses an acute threat to the epistemic foundations of self-governance. Democracy presupposes not merely majority rule, but an informed electorate capable of evaluating competing policy proposals against observable reality and holding leaders accountable for tangible outcomes. When partisan affiliation supersedes empirical verification as the primary arbiter of truth, falsehoods become immunized against correction; factual debunking by independent journalists or scientific institutions is summarily dismissed as a coordinated conspiracy orchestrated by ideological adversaries.",
+            ja: "この構造的な二極化は、自治の認識論的基盤に対して深刻な脅威をもたらしている。民主主義が前提としているのは単なる多数決ではなく、観察可能な現実に照らして競合する政策提案を評価し、具体的な成果について指導者に説明責任を負わせることができる知識を備えた有権者である。党派的帰属意識が真実の主要な裁定者として実証的検証に取って代わると、虚偽は訂正に対して免疫を持つようになる。独立したジャーナリストや科学機関による事実に基づいた反証は、イデオロギー上の敵対者によって仕組まれた組織的陰謀として即座に退けられてしまうのである。"
+          },
+          {
+            en: "Proponents of minimal regulatory intervention contend that compelling alterations to platform architectures infringes upon free expression and paternalistically curtails individual autonomy. They argue that users retain ultimate agency over their digital consumption and that state-mandated algorithmic oversight risks establishing dangerous precedents for political censorship. While such libertarian cautions merit serious consideration, framing algorithmic amplification as mere passive speech conflates neutral transmission with active editorial curation.",
+            ja: "最小限の規制的介入を主張する論者は、プラットフォーム構造の変更を強制することが表現の自由を侵害し、温情主義的に個人の自律性を制限すると論じる。彼らは、ユーザーが自らのデジタル消費に対する最終的な主体性を保持しており、国家主導のアルゴリズム監視は政治的検閲の危険な前例を作る恐れがあると主張する。こうした自由至上主義的な警告は真剣な検討に値するものの、アルゴリズムによる拡散を単なる受動的な言論として位置づけることは、中立的な伝達と能動的な編集上の選別を混同している。"
+          },
+          {
+            en: "Indeed, proprietary recommendation engines do not simply reflect organic user preferences; they actively shape and radicalize them through continuous behavioral reinforcement loops. A user who casually watches a moderately skeptical video on public health or economic policy may subsequently be steered toward progressively conspiratorial material optimized to prolong screen time. Pretending that automated curation is value-neutral obscures the deliberate corporate design choices embedded within engagement metrics.",
+            ja: "実際、独自開発の推薦エンジンは自然なユーザーの好みを単に反映しているだけではなく、継続的な行動強化ループを通じてそれらを能動的に形成し、過激化させている。公衆衛生や経済政策に関するやや懐疑的な動画を何気なく視聴したユーザーは、その後、画面滞在時間を延ばすよう最適化された次第に陰謀論的なコンテンツへと誘導される可能性がある。自動化された選別が価値中立的であるかのように装うことは、エンゲージメント指標の内部に組み込まれた意図的な企業設計上の選択を覆い隠してしまう。"
+          },
+          {
+            en: "Mitigating these corrosive effects without resorting to heavy-handed censorship requires a multifaceted institutional response. Policymakers must mandate algorithmic transparency, granting independent researchers audited access to ranking parameters and systemic risk assessments. Simultaneously, platforms should introduce friction against viral misinformation and diversify recommendation feeds to reintroduce serendipitous exposure to credible, cross-cutting perspectives. Coupled with rigorous civic and media literacy education, such reforms can empower citizens to navigate complex information ecosystems with intellectual humility and critical rigor.",
+            ja: "強圧的な検閲に訴えることなくこれらの腐食的な影響を緩和するには、多面的な制度的対応が求められる。政策立案者はアルゴリズムの透明性を義務づけ、独立した研究者にランキング指標および体系的リスク評価への監査付きアクセス権を付与しなければならない。同時に、プラットフォーム側はバイラルな誤情報に対する摩擦を導入し、信頼できる横断的な視点との偶発的な出会いを再びもたらすよう推薦フィードを多様化すべきである。厳格な市民教育およびメディアリテラシー教育と組み合わせることで、こうした改革は市民が知的な謙虚さと批判的厳密さを持って複雑な情報生態系を歩めるよう力を与えることができる。"
+          }
+        ],
+        vocab: [
+          { word: "meticulously", pos: "副詞", meaning: "緻密に・細心の注意を払って" },
+          { word: "imperative", pos: "名詞", meaning: "至上命題・不可欠な義務" },
+          { word: "epistemic", pos: "形容詞", meaning: "認識論的な・知識に関する" },
+          { word: "predilections", pos: "名詞", meaning: "強い好み・偏向・性向" },
+          { word: "empirical", pos: "形容詞", meaning: "実証的な・経験に基づく" },
+          { word: "insularity", pos: "名詞", meaning: "閉鎖性・偏狭さ" },
+          { word: "irreconcilable", pos: "形容詞", meaning: "和解不可能な・相容れない" },
+          { word: "divergent", pos: "形容詞", meaning: "異なる・分岐する" },
+          { word: "bespoke", pos: "形容詞", meaning: "特注の・個別仕様の" },
+          { word: "hyperbolic", pos: "形容詞", meaning: "誇張された・大げさな" },
+          { word: "indignation", pos: "名詞", meaning: "憤り・義憤" },
+          { word: "provenance", pos: "名詞", meaning: "出所・起源・由来" },
+          { word: "marginalized", pos: "動詞(過去分詞)", meaning: "周縁化された・軽視された" },
+          { word: "bipartisan", pos: "形容詞", meaning: "超党派の・二党間の" },
+          { word: "arbiter", pos: "名詞", meaning: "裁定者・決定権を持つもの" },
+          { word: "summarily", pos: "副詞", meaning: "即座に・略式に" },
+          { word: "paternalistically", pos: "副詞", meaning: "温情主義的に・過干渉に" },
+          { word: "conflates", pos: "動詞", meaning: "混同する・融合させる" },
+          { word: "corrosive", pos: "形容詞", meaning: "腐食性の・むしばむような" },
+          { word: "serendipitous", pos: "形容詞", meaning: "偶発的な・思いがけない幸運な" }
+        ]
+      },
+      {
+        id: 'sample-eiken1-2',
+        mode: 'eiken1',
+        createdAt: Date.now() - 1000 * 60 * 60 * 6,
+        titleEn: "Rewilding Urban Landscapes and Cultivating Ecological Resilience",
+        paragraphs: [
+          {
+            en: "For decades, conventional urban planning prioritized sterile monocultures of manicured turfgrass and ornamental non-native flora, inadvertently creating vast ecological deserts within densely populated metropolises. Maintaining these artificial landscapes demanded copious irrigation, synthetic fertilizers, and petroleum-powered mowing, all while offering negligible sustenance or shelter to local wildlife. Recently, however, municipal ecologists and progressive landscape architects have championed urban rewilding—a transformative paradigm shift that reintroduces indigenous plant communities, restores fragmented riparian corridors, and permits spontaneous ecological succession within designated civic spaces.",
+            ja: "何十年もの間、従来の都市計画は手入れされた芝生や観賞用の外来植物からなる無菌的な単一栽培を優先し、人口密集都市の内部に無意識のうちに広大な生態学的砂漠を生み出してきた。こうした人工的な景観を維持するには大量の灌漑、化学肥料、石油燃料による芝刈りが必要であった一方で、地域の野生生物にはほとんど栄養も隠れ家ももたらさなかった。しかし近年、都市生態学者や進歩的なランドスケープ建築家たちは「都市の再野生化（アーバン・リワイルディング）」を提唱している。これは在来植物群落を再導入し、分断された水辺の回廊を修復し、指定された公共空間内で自発的な生態遷移を許容する変革的なパラダイムシフトである。"
+          },
+          {
+            en: "At its core, urban rewilding challenges the deeply ingrained Victorian aesthetic ideal that equates civic order with rigid botanical subjugation. Historically, immaculate lawns and symmetrical hedges functioned as visual markers of human dominion over unruly nature, signaling affluence and municipal diligence. Yet as anthropogenic climate disruption accelerates biodiversity loss at an unprecedented rate, treating cities as hermetically sealed zones exempt from ecological responsibility has become both scientifically untenable and fiscally imprudent.",
+            ja: "その核心において、都市の再野生化は、市民的秩序を厳格な植物の征服と同一視する深く根付いたヴィクトリア朝的な美的理想に異議を唱えるものである。歴史的に、完璧に刈り込まれた芝生や左右対称の生け垣は、御しがたい自然に対する人間の支配を視覚的に示す指標として機能し、富裕さや自治体の勤勉さを象徴していた。しかし、人為的な気候変動が前例のない速度で生物多様性の喪失を加速させる中、都市を生態学的責任から免除された密閉空間として扱うことは、科学的にも維持不可能であり財政的にも賢明ではなくなっている。"
+          },
+          {
+            en: "Empirical studies consistently indicate that biodiverse urban microhabitats substantially mitigate the summer heat-island effect through enhanced evapotranspiration, dramatically improve stormwater retention during extreme precipitation events, and bolster pollinator populations severely depleted by suburban sprawl. Deep-rooted native perennials and prairie grasses sequester atmospheric carbon far more effectively than shallow-rooted sod while filtering heavy metals, microplastics, and agricultural nitrates from urban runoff before they contaminate municipal waterways.",
+            ja: "実証研究は一貫して、生物多様性に富んだ都市の微小生息地が蒸発散の促進を通じて夏のヒートアイランド現象を大幅に緩和し、極端な降雨時の雨水保水力を劇的に高め、郊外のスプロール現象によって激減した花粉媒介者の個体群を回復させることを示している。深く根を張る在来の多年生植物や草原の草本類は、浅い根の芝生よりもはるかに効率的に大気中の炭素を隔離すると同時に、都市の流出水が公共の水路を汚染する前に重金属、マイクロプラスチック、農業用硝酸塩をろ過する。"
+          },
+          {
+            en: "Furthermore, transforming underutilized post-industrial lots, highway medians, and municipal park margins into interconnected habitat stepping-stones enables avian, insect, and small mammalian species to migrate safely across otherwise impenetrable concrete matrices. Rather than attempting to recreate pristine pre-colonial wilderness—an impossible standard in dynamic human settlements—urban rewilding fosters novel ecosystems adapted to contemporary metropolitan conditions, allowing evolutionary processes and natural selection to unfold alongside human infrastructure.",
+            ja: "さらに、十分に活用されていない脱工業化後の空き地、高速道路の中央分離帯、市営公園の縁辺部を相互に接続された生息地の飛び石へと変貌させることで、鳥類、昆虫、小型哺乳類がそうでなければ通過不可能なコンクリートの網目を安全に移動できるようになる。ダイナミックな人間の居住地においては不可能な基準である手つかずの植民地化以前の原生自然を再現しようとするのではなく、都市の再野生化は現代の大都市環境に適合した新たな生態系を育み、人間のインフラと並んで進化の過程や自然淘汰が展開することを可能にする。"
+          },
+          {
+            en: "Nevertheless, transitioning away from conventional landscaping frequently encounters cultural resistance from residents accustomed to neat, predictable greenery. Skeptics occasionally decry untamed vegetation as unsightly, neglected, or conducive to allergenic pollen, ticks, and urban rodents. Critics also point out that poorly planned greening initiatives can inadvertently trigger eco-gentrification, driving up surrounding property values and displacing lower-income tenants who lack political leverage over municipal zoning decisions.",
+            ja: "それにもかかわらず、従来の造園手法からの転換は、整然として予測可能な緑地に慣れ親しんだ住民からの文化的抵抗にしばしば直面する。懐疑派は時として手つかずの植生を見苦しい、放置されている、あるいはアレルギー性花粉、マダニ、都市部のネズミを招くと非難する。また批判派は、計画性の乏しい緑化施策が意図せず環境ジェントリフィケーションを引き起こし、周辺の不動産価値を押し上げて、自治体のゾーニング決定に対する政治的影響力を持たない低所得の賃借人を立ち退きに追い込む可能性も指摘している。"
+          },
+          {
+            en: "Addressing these legitimate concerns requires pairing ecological science with thoughtful design cues and equitable governance. Landscape architects have demonstrated that framing wildflower meadows with cleanly mown borders, elevated wooden boardwalks, and informative signage signals intentional stewardship rather than municipal abandonment. Simultaneously, prioritizing rewilding investments in historically underserved, tree-deprived neighborhoods—backed by community land trusts and anti-displacement protections—ensures that environmental benefits are shared broadly rather than monopolized by affluent enclaves.",
+            ja: "こうした正当な懸念に対処するには、生態学の科学と思慮深いデザインの工夫、そして公平なガバナンスを組み合わせることが求められる。ランドスケープ建築家たちは、野花の草原をきれいに刈り込まれた縁取り、高架式の木製遊歩道、そして解説標識で囲むことで、自治体の管理放棄ではなく意図的な環境管理であることを明確に示せることを実証している。同時に、コミュニティ土地信託や立ち退き防止策に裏打ちされた形で、歴史的に公共サービスが不足し樹木の少ない地域に再野生化投資を優先的に配分することで、環境の恩恵が裕福な飛び地によって独占されるのではなく広く共有されるようになる。"
+          },
+          {
+            en: "Ultimately, reintegrating wild nature into the fabric of everyday urban life yields profound psychological and physiological dividends for city dwellers, reducing cortisol levels, restoring attentional capacity, and countering the alienation characteristic of hyper-digitized modernity. By relinquishing total control over every blade of grass, municipalities can cultivate resilient, self-sustaining living infrastructure capable of buffering urban populations against accelerating climate volatility.",
+            ja: "最終的に、野生の自然を日常の都市生活の構造に再び組み込むことは、都市住民に深い心理的・生理的恩恵をもたらし、コルチゾール値を下げ、注意力を回復させ、高度にデジタル化された現代特有の疎外感を和らげる。草の葉一枚に至るまでの完全な支配を手放すことで、自治体は加速する気候変動の激しさから都市人口を守る緩衝材となり得る、回復力に富んだ自立的な生きたインフラを育成することができるのである。"
+          }
+        ],
+        vocab: [
+          { word: "sterile", pos: "形容詞", meaning: "無菌の・不毛の・生気のない" },
+          { word: "monocultures", pos: "名詞", meaning: "単一栽培・画一的な文化" },
+          { word: "manicured", pos: "形容詞", meaning: "手入れの行き届いた・きれいに刈り込まれた" },
+          { word: "copious", pos: "形容詞", meaning: "大量の・豊富な" },
+          { word: "indigenous", pos: "形容詞", meaning: "在来の・固有の・土着の" },
+          { word: "riparian", pos: "形容詞", meaning: "川岸の・水辺の" },
+          { word: "subjugation", pos: "名詞", meaning: "征服・服従させること" },
+          { word: "anthropogenic", pos: "形容詞", meaning: "人為的な・人間活動に起因する" },
+          { word: "hermetically", pos: "副詞", meaning: "密閉して・気密に" },
+          { word: "untenable", pos: "形容詞", meaning: "維持できない・擁護できない" },
+          { word: "mitigate", pos: "動詞", meaning: "緩和する・軽減する" },
+          { word: "precipitation", pos: "名詞", meaning: "降水・降雨（量）" },
+          { word: "sequester", pos: "動詞", meaning: "隔離する・（炭素などを）固定する" },
+          { word: "impenetrable", pos: "形容詞", meaning: "通り抜けられない・難解な" },
+          { word: "pristine", pos: "形容詞", meaning: "手つかずの・元のままの" },
+          { word: "decry", pos: "動詞", meaning: "公然と非難する・けなす" },
+          { word: "conducive", pos: "形容詞", meaning: "〜を招く・〜に役立つ" },
+          { word: "stewardship", pos: "名詞", meaning: "責任ある管理・環境保全活動" },
+          { word: "enclaves", pos: "名詞", meaning: "飛び地・特定の集団が住む地区" },
+          { word: "volatility", pos: "名詞", meaning: "変動の激しさ・不安定さ" }
+        ]
+      },
       {
         id: 'sample-eiken1-3',
         mode: 'eiken1',
         createdAt: Date.now() - 1000 * 60 * 60 * 9,
-        titleEn: 'Neuroplasticity and the Cognitive Architecture of Lifelong Bilingualism',
+        titleEn: "Neuroplasticity and the Cognitive Architecture of Lifelong Bilingualism",
         paragraphs: [
           {
             en: "Historically, mid-twentieth-century educators and developmental psychologists frequently cautioned that raising children in bilingual households would induce chronic linguistic confusion, delay vocabulary acquisition, and impede overall cognitive maturation. Grounded in flawed observational studies that failed to control for socioeconomic status or educational access, this prevailing orthodoxy portrayed the human brain as a container of finite capacity in which a second language inevitably crowded out mastery of the first. Subsequent breakthroughs in functional neuroimaging and electrophysiological monitoring, however, have thoroughly debunked this antiquated assumption.",
@@ -1435,35 +1470,133 @@
     }
 
     function lookupWordInfo(cleanWord) {
-      const lower = cleanWord.toLowerCase();
+      const lower = String(cleanWord || '').toLowerCase().replace(/^'+|'+$/g, '');
+      if (!lower) return null;
+
+      const stem = lower
+        .replace(/(ing|ed|es|s|ly)$/, '')
+        .replace(/ies$/, 'y');
+
       const passage = state.passages.find(p => p.id === state.currentPassageId);
 
+      // 1. 現在の長文の重要単語20語から検索
       if (passage && Array.isArray(passage.vocab)) {
-        const foundInPassage = passage.vocab.find(v =>
-          v.word.toLowerCase() === lower || v.word.toLowerCase().includes(lower)
-        );
-        if (foundInPassage) {
-          return {
-            word: cleanWord,
-            pos: foundInPassage.pos,
-            meaning: foundInPassage.meaning
-          };
+        for (const v of passage.vocab) {
+          const candidates = String(v.word || '')
+            .toLowerCase()
+            .split(/[/(),]+/)
+            .map(part => part.replace(/\([^)]*\)/g, '').trim())
+            .filter(Boolean);
+
+          if (candidates.includes(lower) || candidates.some(c => c.split(/\s+/).includes(lower))) {
+            return { word: cleanWord, pos: v.pos || '重要語彙', meaning: v.meaning };
+          }
+          if (stem.length >= 3 && candidates.some(c => c.startsWith(stem) || stem.startsWith(c))) {
+            return { word: cleanWord, pos: v.pos || '重要語彙', meaning: v.meaning };
+          }
         }
       }
 
-      if (MINI_DICT[lower]) {
-        return {
-          word: cleanWord,
-          pos: MINI_DICT[lower].pos,
-          meaning: MINI_DICT[lower].meaning
-        };
+      // 2. 全長文の重要単語から検索
+      for (const p of state.passages) {
+        if (!Array.isArray(p.vocab)) continue;
+        for (const v of p.vocab) {
+          const candidates = String(v.word || '')
+            .toLowerCase()
+            .split(/[/(),]+/)
+            .map(part => part.replace(/\([^)]*\)/g, '').trim())
+            .filter(Boolean);
+          if (candidates.includes(lower)) {
+            return { word: cleanWord, pos: v.pos || '重要語彙', meaning: v.meaning };
+          }
+        }
       }
 
-      return {
-        word: cleanWord,
-        pos: '単語',
-        meaning: `「${cleanWord}」`
-      };
+      // 3. 内蔵辞書（完全一致 → 語幹一致）
+      if (MINI_DICT[lower]) {
+        return { word: cleanWord, pos: MINI_DICT[lower].pos, meaning: MINI_DICT[lower].meaning };
+      }
+      if (stem.length >= 3 && MINI_DICT[stem]) {
+        return { word: cleanWord, pos: MINI_DICT[stem].pos, meaning: MINI_DICT[stem].meaning };
+      }
+
+      // 4. オンライン取得済みキャッシュ
+      if (DYNAMIC_DICT_CACHE[lower]) {
+        return { word: cleanWord, ...DYNAMIC_DICT_CACHE[lower] };
+      }
+
+      return null;
+    }
+
+    async function fetchWordDefinitionOnline(cleanWord) {
+      const lower = String(cleanWord || '').toLowerCase().replace(/^'+|'+$/g, '');
+      if (!lower || !/^[a-z-]+$/.test(lower)) return;
+
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lower)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const entry = Array.isArray(data) ? data[0] : null;
+          const firstMeaning = entry?.meanings?.[0];
+          const posMap = {
+            noun: '名詞',
+            verb: '動詞',
+            adjective: '形容詞',
+            adverb: '副詞',
+            pronoun: '代名詞',
+            preposition: '前置詞',
+            conjunction: '接続詞',
+            interjection: '間投詞'
+          };
+          const posJa = posMap[firstMeaning?.partOfSpeech] || (firstMeaning?.partOfSpeech || '単語');
+          const defEn = firstMeaning?.definitions?.[0]?.definition || '';
+
+          let meaningJa = '';
+          try {
+            const trRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(lower)}&langpair=en|ja`);
+            if (trRes.ok) {
+              const trData = await trRes.json();
+              const translated = trData?.responseData?.translatedText;
+              if (translated && translated.toLowerCase() !== lower) {
+                meaningJa = translated;
+              }
+            }
+          } catch (_) {}
+
+          const finalMeaning = meaningJa || defEn;
+          if (finalMeaning) {
+            DYNAMIC_DICT_CACHE[lower] = { pos: posJa, meaning: finalMeaning };
+            if (state.selectedWordObj && state.selectedWordObj.word.toLowerCase() === lower) {
+              state.selectedWordObj = { word: cleanWord, pos: posJa, meaning: finalMeaning };
+              document.getElementById('dict-pos').textContent = posJa;
+              document.getElementById('dict-meaning').textContent = finalMeaning;
+            }
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const trRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(lower)}&langpair=en|ja`);
+        if (trRes.ok) {
+          const trData = await trRes.json();
+          const translated = trData?.responseData?.translatedText;
+          if (translated && translated.toLowerCase() !== lower) {
+            DYNAMIC_DICT_CACHE[lower] = { pos: '単語', meaning: translated };
+            if (state.selectedWordObj && state.selectedWordObj.word.toLowerCase() === lower) {
+              state.selectedWordObj = { word: cleanWord, pos: '単語', meaning: translated };
+              document.getElementById('dict-meaning').textContent = translated;
+            }
+            return;
+          }
+        }
+      } catch (_) {}
+
+      if (state.selectedWordObj && state.selectedWordObj.word.toLowerCase() === lower) {
+        state.selectedWordObj = { word: cleanWord, pos: '単語', meaning: `「${cleanWord}」（和訳ブロックも参照）` };
+        document.getElementById('dict-pos').textContent = '単語';
+        document.getElementById('dict-meaning').textContent = `「${cleanWord}」（和訳ブロックも参照）`;
+      }
     }
 
     function handleWordTap(tokenIdx) {
@@ -1478,14 +1611,24 @@
 
       const wordToLookup = token.clean || token.raw;
       const info = lookupWordInfo(wordToLookup);
-      state.selectedWordObj = info;
 
       const panel = document.getElementById('quick-dict-panel');
-      if (panel) panel.classList.remove('hidden');
+      if (panel) {
+        panel.classList.remove('hidden', 'sticky', 'top-16', 'z-20');
+      }
 
-      document.getElementById('dict-word').textContent = info.word;
-      document.getElementById('dict-pos').textContent = info.pos;
-      document.getElementById('dict-meaning').textContent = info.meaning;
+      if (info) {
+        state.selectedWordObj = info;
+        document.getElementById('dict-word').textContent = info.word;
+        document.getElementById('dict-pos').textContent = info.pos;
+        document.getElementById('dict-meaning').textContent = info.meaning;
+      } else {
+        state.selectedWordObj = { word: wordToLookup, pos: '検索中', meaning: '意味を取得中...' };
+        document.getElementById('dict-word').textContent = wordToLookup;
+        document.getElementById('dict-pos').textContent = '検索中';
+        document.getElementById('dict-meaning').textContent = '意味を取得中...';
+        fetchWordDefinitionOnline(wordToLookup);
+      }
 
       speakFromTokenIndex(tokenIdx);
     }
